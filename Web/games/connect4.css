@@ -1,0 +1,48 @@
+/* ---------- 四子连线 ---------- */
+/* --c 是一格的边长（偶数像素），由脚本按窗口大小算出。棋盘 = 提示行 + 木架（2px 边 + 4px 内衬 + 6 行） */
+.c4{--c:56px;--w:calc(var(--c)*7 + 12px);
+ --c4-rack:color-mix(in srgb,var(--line) 68%,var(--yellow));--c4-hole:var(--bg);--c4-hole-rim:var(--mid);--c4-glint:var(--panel);
+ --c4-red-dk:color-mix(in srgb,var(--red) 72%,var(--ink));--c4-blue-dk:color-mix(in srgb,var(--blue) 72%,var(--ink))}
+html.dark .c4{--c4-rack:color-mix(in srgb,var(--line) 70%,var(--yellow));--c4-glint:var(--ink);
+ --c4-red-dk:color-mix(in srgb,var(--red) 65%,var(--bg));--c4-blue-dk:color-mix(in srgb,var(--blue) 65%,var(--bg))}
+.c4-top{width:var(--w);flex-wrap:wrap;justify-content:flex-start;gap:8px 12px}
+.c4.duo .c4-level,.c4.duo .c4-side{display:none}
+.c4 .seg button:disabled{color:var(--line)}
+.c4 .seg button[aria-selected=true]:disabled{color:var(--panel)}
+
+.c4-boardwrap{position:relative;width:var(--w)}
+.c4-board{position:relative;display:grid;grid-template-columns:repeat(7,var(--c));padding:0 6px 6px}
+.c4-rack{position:absolute;left:0;right:0;bottom:0;top:calc(var(--c) + 4px);background:var(--c4-rack);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--line)}
+.c4-col{position:relative;display:flex;flex-direction:column}
+.c4-mark{height:var(--c);margin-bottom:10px;display:flex;align-items:center;justify-content:center}
+.c4-cell{height:var(--c);display:flex;align-items:center;justify-content:center}
+.c4-board.my .c4-col:not(.full){cursor:pointer}
+.c4-col.on .c4-cell{background:color-mix(in srgb,var(--hi) 70%,var(--c4-rack))}
+.c4-cell.win{background:var(--yellow)}
+/* 落子：从提示行掉到最低的空格，一行一帧 */
+.c4-cell.drop svg{animation:c4-drop calc(var(--k)*50ms) steps(var(--k),end) both}
+@keyframes c4-drop{from{transform:translateY(calc(var(--k)*var(--c)*-1))}to{transform:none}}
+
+.c4-side-box{display:grid;gap:12px;align-content:start;width:var(--w)}
+.c4-status{display:flex;align-items:center;gap:8px;min-height:28px}
+.c4-chip{display:flex}
+.c4-count{margin-left:auto}
+.c4-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.c4-tools .btn{padding:0}
+.c4-tally,.c4-help{margin:0;color:var(--mid);line-height:1.7}
+@media(hover:none){.c4-help{display:none}}
+
+/* 宽屏：棋盘在左，设置和按钮在右 */
+.c4.wide{grid-template-columns:auto 212px;column-gap:28px;grid-template-rows:auto 1fr}
+.c4.wide .c4-boardwrap{grid-column:1;grid-row:1/3}
+.c4.wide .c4-top{grid-column:2;grid-row:1;width:212px;flex-direction:column;align-items:stretch;flex-wrap:nowrap}
+.c4.wide .c4-top .seg button{flex:1}
+.c4.wide .c4-side-box{grid-column:2;grid-row:2;width:212px}
+.c4.wide .c4-tools{grid-template-columns:1fr}
+
+/* 英文、日文的字比中文长（中文界面不受影响）：选项按钮和「放弃这局？」用 12px，状态行放不下就换行；
+   竖屏时选项行和按钮区至少占满整行宽（--tw，脚本算好），棋盘居中 */
+html:not(:lang(zh)) .c4 .seg button,html:not(:lang(zh)) .c4-tools .btn.warn{font-size:12px}
+html:not(:lang(zh)) .c4-status{flex-wrap:wrap}
+html:not(:lang(zh)) .c4:not(.wide){justify-items:center}
+html:not(:lang(zh)) .c4:not(.wide) .c4-top,html:not(:lang(zh)) .c4:not(.wide) .c4-side-box{width:max(var(--w),var(--tw,0px))}

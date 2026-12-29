@@ -1,0 +1,65 @@
+/* ---------- 倒水排序 ---------- */
+/* --bw/--bh 管子区域的大小，--gx/--gy 管子之间的空隙，--sw 整体宽度：都由脚本按窗口算成整数像素 */
+.pr{
+ --bw:300px;--bh:300px;--gx:9px;--gy:9px;--sw:340px;
+ /* 十种水的颜色：前四种直接用主题色，其余由主题色混出来 */
+ --pr-c0:var(--red);--pr-c1:var(--blue);--pr-c2:var(--yellow);--pr-c3:var(--green);
+ --pr-c4:color-mix(in oklch,var(--red),var(--blue));
+ --pr-c5:color-mix(in oklch,var(--red),var(--yellow));
+ --pr-c6:color-mix(in oklch,var(--green) 55%,var(--blue));
+ --pr-c7:color-mix(in srgb,var(--red) 40%,var(--panel));
+ --pr-c8:var(--mid);
+ --pr-c9:color-mix(in srgb,var(--blue) 40%,var(--panel));
+ /* 图案颜色：深色的水上用浅色图案，浅色的水上用深色图案 */
+ --pr-s0:color-mix(in srgb,var(--pr-c0) 30%,var(--panel));
+ --pr-s1:color-mix(in srgb,var(--pr-c1) 30%,var(--panel));
+ --pr-s2:color-mix(in srgb,var(--pr-c2) 30%,var(--ink));
+ --pr-s3:color-mix(in srgb,var(--pr-c3) 30%,var(--panel));
+ --pr-s4:color-mix(in srgb,var(--pr-c4) 30%,var(--panel));
+ --pr-s5:color-mix(in srgb,var(--pr-c5) 30%,var(--ink));
+ --pr-s6:color-mix(in srgb,var(--pr-c6) 30%,var(--panel));
+ --pr-s7:color-mix(in srgb,var(--pr-c7) 30%,var(--ink));
+ --pr-s8:color-mix(in srgb,var(--pr-c8) 30%,var(--panel));
+ --pr-s9:color-mix(in srgb,var(--pr-c9) 30%,var(--ink));
+}
+html.dark .pr{
+ --pr-s0:color-mix(in srgb,var(--pr-c0) 30%,var(--bg));
+ --pr-s1:color-mix(in srgb,var(--pr-c1) 30%,var(--bg));
+ --pr-s2:color-mix(in srgb,var(--pr-c2) 30%,var(--bg));
+ --pr-s3:color-mix(in srgb,var(--pr-c3) 30%,var(--bg));
+ --pr-s4:color-mix(in srgb,var(--pr-c4) 30%,var(--bg));
+ --pr-s5:color-mix(in srgb,var(--pr-c5) 30%,var(--bg));
+ --pr-s6:color-mix(in srgb,var(--pr-c6) 30%,var(--bg));
+ --pr-s7:color-mix(in srgb,var(--pr-c7) 30%,var(--ink));
+ --pr-s8:color-mix(in srgb,var(--pr-c8) 30%,var(--bg));
+ --pr-s9:color-mix(in srgb,var(--pr-c9) 30%,var(--ink));
+}
+.pr-top{width:var(--sw)}
+.pr-level{display:flex;align-items:baseline;gap:6px}
+.pr-stage{position:relative;width:var(--sw);height:var(--bh)}
+.pr-board{display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start;gap:var(--gy) var(--gx);width:var(--bw);margin:0 auto}
+.pr-tube{display:block;line-height:0}
+.pr-tube.cur{outline:2px solid var(--red);outline-offset:2px}
+.pr-no{animation:pr-no .24s steps(1)}
+@keyframes pr-no{0%{transform:translateX(-3px)}33%{transform:translateX(3px)}66%{transform:translateX(-3px)}100%{transform:none}}
+
+.pr-side{display:grid;gap:12px;align-content:start;width:var(--sw)}
+.pr-tools{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pr-tools .btn{padding:0}
+.pr-info{display:flex;align-items:baseline;gap:6px;margin:0}
+.pr-msg{margin:0;color:var(--red)}
+.pr-msg:empty{display:none}
+.pr-help{margin:0;color:var(--mid);line-height:1.7}
+@media(hover:none){.pr-help{display:none}}
+
+/* 宽屏：管子在左，按钮在右 */
+.pr.wide{grid-template-columns:auto 212px;column-gap:28px}
+.pr.wide .pr-top{grid-column:1;grid-row:1}
+.pr.wide .pr-stage{grid-column:1;grid-row:2}
+.pr.wide .pr-side{grid-column:2;grid-row:2;width:212px}
+.pr.wide .pr-tools{grid-template-columns:1fr 1fr}
+.pr.wide [data-act=extra]{grid-column:1/-1}
+/* 日文说明文字只在空格和标点处换行，不把一个词拆开 */
+html:lang(ja) .pr-help{word-break:keep-all}
+/* 日文的「元に戻す」「やり直し」四个字，宽屏右栏里两个并排会顶到边框，改成一行一个 */
+html:lang(ja) .pr.wide .pr-tools{grid-template-columns:1fr}

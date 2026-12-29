@@ -1,0 +1,12 @@
+/* ---------- 蜘蛛纸牌（牌和排版在 lib/cards.css） ---------- */
+.sp-tools{grid-template-columns:repeat(3,1fr)}
+.cd-tight .sp-tools{grid-template-columns:1fr 1fr 1.3fr}
+.cd-wide .sp-tools{grid-template-columns:1fr 1fr}
+.cd-wide .sp-new{grid-column:1/-1}
+.cd-tally.sp-msg{color:var(--red)}
+/* 英文、日文：花色按钮用 12px；窄屏的三个按钮分两行（字比中文长） */
+.sp-app:not(:lang(zh)) .seg button{font-size:12px}
+.sp-app:not(:lang(zh)):not(.cd-wide) .sp-tools{grid-template-columns:1fr 1fr}
+.sp-app:not(:lang(zh)):not(.cd-wide) .sp-new{grid-column:1/-1}
+/* 日文的「元に戻す」「やり直し」四个字，宽屏右栏里两个并排会顶到边框，改成一行一个 */
+.sp-app:lang(ja).cd-wide .sp-tools{grid-template-columns:1fr}

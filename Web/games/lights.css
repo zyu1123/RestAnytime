@@ -1,0 +1,42 @@
+/* ---------- 点灯 ---------- */
+/* --c 一格的边长，--n 每行几格，--bw 棋盘宽，--sw 整体宽，--ic 灯泡图标大小（12 的整数倍）：都由脚本算成整数像素 */
+.lt{--c:64px;--n:5;--bw:352px;--sw:352px;--ic:48px;--lt-hl:var(--on-accent);--lt-glow:color-mix(in srgb,var(--yellow) 40%,var(--panel))}
+html.dark .lt{--lt-hl:var(--ink);--lt-glow:color-mix(in srgb,var(--yellow) 55%,var(--panel))}
+.lt-top{width:var(--sw)}
+.lt-min{display:flex;align-items:baseline;gap:6px}
+.lt-wrap{position:relative;width:var(--sw)}
+.lt-board{display:grid;grid-template-columns:repeat(var(--n),var(--c));grid-auto-rows:var(--c);gap:4px;width:var(--bw);margin:0 auto;padding:4px;background:var(--ink);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--line)}
+.lt-cell{display:flex;align-items:center;justify-content:center;background:var(--soft)}
+.lt-cell svg{width:var(--ic);height:var(--ic)}
+/* 亮着的格子整块发暖光 */
+.lt-cell.on{background:var(--lt-glow)}
+.lt-cell.hint{box-shadow:inset 0 0 0 4px var(--red)}
+.lt-cell.cur{outline:3px solid var(--blue);outline-offset:-3px}
+.lt-cell.hint.cur{outline-offset:-7px}
+@media(hover:hover){.lt-cell:not(.on):hover{background:color-mix(in srgb,var(--soft) 60%,var(--line))}.lt-cell.on:hover{background:color-mix(in srgb,var(--lt-glow) 85%,var(--yellow))}}
+
+.lt-side{display:grid;gap:12px;align-content:start;width:var(--sw)}
+.lt-stats{display:flex;align-items:baseline;gap:6px;margin:0}
+.lt-clock{margin-left:auto}
+.lt-stats .g-label+.lt-clock{margin-left:6px}
+.lt-moves{min-width:36px}
+.lt-tools{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:8px}
+.lt-tools .btn{padding:0}
+.lt-tally{margin:0;color:var(--mid)}
+.lt-tally:empty{display:none}
+.lt-help{margin:0;color:var(--mid);line-height:1.7}
+@media(hover:none){.lt-help{display:none}}
+
+/* 宽屏：棋盘在左，按钮在右 */
+.lt.wide{grid-template-columns:auto 212px;column-gap:28px}
+.lt.wide .lt-top{grid-column:1;grid-row:1}
+.lt.wide .lt-wrap{grid-column:1;grid-row:2}
+.lt.wide .lt-side{grid-column:2;grid-row:2;width:212px}
+.lt.wide .lt-tools{grid-template-columns:1fr 1fr}
+.lt.wide .lt-new{grid-column:1/-1}
+/* 日文的「やり直し」比中文的两个字宽：手机上中间那列放宽一点 */
+html:lang(ja) .lt:not(.wide) .lt-tools{grid-template-columns:1fr 1.25fr 1.35fr}
+/* 日文说明文字只在空格和标点处换行，不把一个词拆开 */
+html:lang(ja) .lt-help{word-break:keep-all}
+/* 日文的「元に戻す」「やり直し」四个字，宽屏右栏里两个并排会顶到边框，改成一行一个 */
+html:lang(ja) .lt.wide .lt-tools{grid-template-columns:1fr}

@@ -1,0 +1,20 @@
+/* ---------- 数字华容道 ---------- */
+/* --c 一块的边长，--n 每行几块，--bw 棋盘宽，--w 整体宽（都由脚本算成整数像素） */
+.sl{--c:96px;--n:4;--bw:408px;--w:408px}
+.sl>*{width:var(--w)}
+.sl b{font-weight:400}
+.sl-stats{display:flex;align-items:baseline;gap:6px}
+.sl-clock{min-width:66px;margin-left:10px;text-align:right}
+
+.sl-wrap{position:relative;width:var(--bw);justify-self:center}
+.sl-board{display:grid;grid-template-columns:repeat(var(--n),var(--c));grid-template-rows:repeat(var(--n),var(--c));gap:4px;padding:4px;background:color-mix(in srgb,var(--line) 38%,var(--soft));border:2px solid var(--ink);box-shadow:4px 4px 0 var(--line)}
+.sl-tile{display:flex;align-items:center;justify-content:center;font-size:36px;line-height:1;background:var(--panel);border:2px solid var(--ink);box-shadow:inset -3px -3px 0 var(--soft)}
+.sl[data-font="48"] .sl-tile{font-size:48px}
+.sl[data-font="24"] .sl-tile{font-size:24px}
+/* 已经回到原位的数字换个底色 */
+.sl-tile.sl-ok{background:var(--hi);box-shadow:inset -3px -3px 0 color-mix(in srgb,var(--yellow) 45%,var(--hi))}
+@media(hover:hover){.sl-tile:hover:not(.sl-ok){background:var(--soft)}}
+.sl-best{min-height:18px}
+.sl-new{margin-left:auto}
+.sl-help{margin:0;color:var(--mid)}
+@media(hover:none){.sl-help{display:none}}

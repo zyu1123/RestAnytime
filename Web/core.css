@@ -1,0 +1,177 @@
+/* ---------- 主题：米黄纸感 + 硬边像素 ---------- */
+/* 外观在设置里选：米黄（默认）、深色，或者跟着系统走。选中深色时脚本给 <html> 加上 dark */
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{
+ --bg:#f3ead3;--panel:#faf4e4;--ink:#3d3428;--mid:#6e6049;--line:#b8a988;--soft:#e9dfc3;
+ --red:#b5563c;--green:#5f7f4c;--blue:#4a6685;--yellow:#d4a13f;
+ --hi:#f0d894;--bad:#f6d9cc;--on-accent:#fff8e8;
+ color-scheme:light;
+}
+:root.dark{
+ --bg:#27221b;--panel:#322c23;--ink:#e6d9bc;--mid:#a6977a;--line:#5e5443;--soft:#3d362b;
+ --red:#d68468;--green:#93b27d;--blue:#8aa9c9;--yellow:#e0b65c;
+ --hi:#5b4c26;--bad:#5e3528;--on-accent:#27221b;
+ color-scheme:dark;
+}
+html,body{height:100%;margin:0}
+/* 像素字体只在 12px 的整数倍下才清晰：全站只用 12 / 24 / 36 / 48 */
+body{
+ background:var(--bg);color:var(--ink);
+ font:400 12px/1.5 "Pixel12",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+ -webkit-font-smoothing:none;font-smooth:never;
+ -webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;
+ touch-action:manipulation;overflow:hidden;
+}
+button{font:inherit;color:inherit;margin:0;padding:0;border:0;border-radius:0;background:none;cursor:pointer;-webkit-appearance:none;appearance:none}
+button:disabled{cursor:default}
+svg.px{display:block;flex:none;shape-rendering:crispEdges;pointer-events:none}
+
+/* ---------- 通用按钮 ---------- */
+.btn{
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;
+ height:36px;padding:0 12px;line-height:1;white-space:nowrap;
+ background:var(--panel);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--line);
+}
+.btn:active:not(:disabled){transform:translate(3px,3px);box-shadow:none}
+.btn:disabled{color:var(--line);border-color:var(--line);box-shadow:none}
+.btn.on{background:var(--ink);color:var(--panel)}
+.btn.primary{background:var(--red);color:var(--on-accent)}
+.btn.warn{background:var(--red);color:var(--on-accent)}
+.icon-btn{width:36px;padding:0}
+button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+@media(hover:hover){.btn:hover:not(:disabled,.on,.primary,.warn){background:var(--soft)}}
+kbd{font:inherit;line-height:1;padding:3px 4px;border:1px solid var(--mid);color:var(--mid)}
+
+/* ---------- 各游戏共用的小部件 ---------- */
+.btn.big{height:40px;padding:0 12px;font-size:24px}
+/* 分段选择（难度等）：<div class="seg"><button aria-selected="true">简单</button>…</div> */
+.seg{display:flex;background:var(--panel);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--line)}
+.seg button{height:32px;padding:0 8px;font-size:24px;line-height:1;color:var(--mid);white-space:nowrap}
+.seg button+button{border-left:2px solid var(--ink)}
+.seg button[aria-selected=true]{background:var(--ink);color:var(--panel)}
+/* 游戏页的基本排版 */
+.game{display:grid;gap:12px;justify-content:center;align-content:start;padding:20px 12px 24px}
+.g-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
+.g-num{font-size:24px;line-height:1}
+.g-label{color:var(--mid)}
+/* 盖在棋盘上的结果面板：父元素需要 position:relative */
+.g-over{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--bg) 78%,transparent)}
+.g-over>div{display:grid;gap:12px;justify-items:center;padding:20px 28px;text-align:center;background:var(--panel);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--line)}
+.g-over strong{font-size:36px;font-weight:400;line-height:1}
+.g-over b{font-size:24px;font-weight:400;line-height:1}
+.g-over p{margin:0;color:var(--mid)}
+.g-over p:empty{display:none}
+.g-over .btn{height:40px;padding:0 16px;font-size:24px}
+
+/* ---------- 外壳 ---------- */
+#shell{position:relative;height:100%;display:flex;flex-direction:column}
+#bar{
+ flex:none;display:flex;align-items:center;gap:12px;
+ height:calc(56px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 16px 0;
+ border-bottom:2px solid var(--ink);
+}
+#title{display:flex;align-items:center;gap:10px;min-width:0;margin:0;font-size:24px;font-weight:400;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#title.fit{font-size:12px} /* 名字太长时缩小一号，不折行 */
+.grow{flex:1}
+#view{flex:1;min-height:0;overflow:auto;position:relative;isolation:isolate}
+#view.framed{overflow:hidden}
+.frame{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:var(--bg)}
+/* 怎么玩：盖住顶栏以下的整个游戏区，从上往下排，长了可以滚；点面板外面也能关 */
+#rules{top:calc(56px + env(safe-area-inset-top));z-index:5;align-items:flex-start;overflow:auto;padding:20px 12px}
+.shell-rules{width:100%;max-width:460px;padding:16px!important}
+.shell-rules ol{display:grid;gap:6px;margin:0;padding-left:20px;text-align:left;line-height:1.6}
+.shell-rules-more{max-width:100%}
+
+/* ---------- 主页 ---------- */
+.shell-home{max-width:1120px;margin:0 auto;padding:28px 16px 40px}
+.shell-home>p,.shell-top p{margin:0;color:var(--mid)}
+/* 最上面一行：一句话 + 搜索框 */
+.shell-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 16px}
+.shell-search{display:flex;gap:8px;width:300px;max-width:100%}
+.shell-search input{flex:1;min-width:0;height:36px;margin:0;padding:0 10px;font:inherit;font-size:24px;line-height:1;color:var(--ink);background:var(--panel);border:2px solid var(--ink);border-radius:0;box-shadow:inset 2px 2px 0 var(--soft);-webkit-appearance:none;appearance:none;-webkit-user-select:text;user-select:text}
+.shell-search input::placeholder{color:var(--line)}
+.shell-search input::-webkit-search-cancel-button{display:none}
+.shell-search input:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.shell-search .btn{flex:none;font-size:24px}
+.shell-none{margin:12px 0 0;color:var(--mid)}
+.shell-home h2{display:flex;align-items:baseline;gap:8px;margin:28px 0 0;font-size:24px;font-weight:400;line-height:1}
+.shell-home h2 small{font-size:12px;color:var(--mid)}
+.shell-list>h2:first-child{margin-top:20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:16px;margin:12px 0 0}
+.shell-home>p:last-child{margin-top:32px}
+.card{
+ display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:136px;padding:16px;text-align:left;
+ background:var(--panel);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--line);
+}
+/* 名字太长要折行时两行尽量一样长，不让最后一个字单独掉下去；日文的长音符「ー」不放在行首 */
+.card strong{font-size:24px;font-weight:400;line-height:1;margin-top:auto;text-wrap:balance;line-break:strict}
+.card small{font-size:12px;line-height:1.5;color:var(--mid);min-height:18px}
+.card:active:not(:disabled){transform:translate(4px,4px);box-shadow:none}
+@media(hover:hover){.card:hover:not(:disabled){background:var(--soft)}}
+.card.soon{background:none;border:2px dashed var(--line);box-shadow:none;color:var(--mid)}
+.card.soon svg{opacity:.45}
+/* 卡片右上角的星标：点一下收藏，排到主页最前面 */
+.card-box{position:relative;display:flex}
+.card-box .card{flex:1;min-width:0}
+.star{position:absolute;top:8px;right:8px;display:flex;align-items:center;justify-content:center;width:36px;height:36px}
+.star:active{transform:translate(2px,2px)}
+@media(hover:hover){.star:not(.on){opacity:.55}.card-box:hover .star,.star:focus-visible{opacity:1}}
+/* 手机：卡片改成单列，图标在左、名字和说明在右，长名字也能一行放下。
+   图标用绝对定位放在左边，不用网格：WebKit 里按钮当网格用，说明折成两行时那一行的高度不跟着变，字会露到卡片外面 */
+@media(max-width:560px){
+ .cards{grid-template-columns:minmax(0,1fr);gap:10px}
+ .shell-search{width:100%}
+ .star{top:50%;right:6px;margin-top:-18px}
+ .card{position:relative;justify-content:center;gap:6px;min-height:76px;padding:12px 46px 12px 74px}
+ .card svg{position:absolute;left:12px;top:50%;margin-top:-24px}
+ .card strong{margin:0}
+ .card small{min-height:0}
+}
+@media(max-width:420px){
+ #bar{padding-left:12px;padding-right:12px;gap:8px}
+ #bossBtn{padding:0 6px}
+ #bossBtn span{display:none}
+}
+
+/* ---------- 主页页脚、关于页 ---------- */
+.shell-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:24px;padding-top:16px;border-top:2px solid var(--line);color:var(--mid)}
+.shell-foot .btn{height:32px;font-size:12px}
+.shell-about{max-width:760px;margin:0 auto;padding:28px 16px 40px}
+.shell-about h2{margin:0 0 12px;font-size:36px;font-weight:400;line-height:1}
+.shell-about h3{margin:28px 0 8px;font-size:24px;font-weight:400;line-height:1}
+.shell-about p{margin:0 0 8px;font-size:12px;line-height:1.8}
+.shell-about p.mid{color:var(--mid)}
+.shell-about details{margin:8px 0;background:var(--panel);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--line)}
+.shell-about summary{padding:10px 12px;cursor:pointer;font-size:12px;-webkit-user-select:none;user-select:none}
+.shell-about pre{margin:0;padding:12px;max-height:320px;overflow:auto;border-top:2px solid var(--line);font:400 12px/1.5 "Pixel12",ui-monospace,monospace;white-space:pre-wrap;word-break:break-word;-webkit-user-select:text;user-select:text}
+
+/* ---------- 日语界面用日文字形 ---------- */
+html:lang(ja) body{font-family:"Pixel12ja","Pixel12",-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif}
+
+/* ---------- 设置页 ---------- */
+.shell-settings{max-width:760px;margin:0 auto;padding:12px 16px 40px}
+.shell-settings section{margin-top:24px}
+.shell-settings h3{margin:0 0 8px;font-size:24px;font-weight:400;line-height:1}
+.shell-settings p.mid{margin:0 0 12px;color:var(--mid);line-height:1.8}
+.shell-settings .seg{display:inline-flex;flex-wrap:wrap}
+.shell-form{display:grid;gap:12px;margin-top:16px}
+.shell-form label{display:grid;gap:6px}
+.shell-form label>span{color:var(--mid)}
+.shell-form input,.shell-form textarea{width:100%;margin:0;padding:8px 10px;font:400 12px/1.5 inherit;font-family:inherit;color:var(--ink);background:var(--panel);border:2px solid var(--ink);border-radius:0;box-shadow:inset 2px 2px 0 var(--soft);-webkit-user-select:text;user-select:text}
+.shell-form input{height:40px;font-size:24px;line-height:1}
+.shell-form textarea{resize:vertical;min-height:192px;white-space:pre;overflow:auto}
+.shell-form input:focus-visible,.shell-form textarea:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.shell-form ::placeholder{color:var(--line)}
+.shell-fmt{margin:0!important;font-size:12px}
+.shell-actions{display:flex;gap:12px;flex-wrap:wrap}
+.shell-actions .btn{height:40px;font-size:24px}
+@media(pointer:coarse){.shell-form textarea{font-size:16px;font-family:ui-monospace,monospace}}
+.shell-foot-btns{display:flex;gap:12px;flex-wrap:wrap}
+.shell-about a{color:var(--blue)}
+
+/* ---------- 提示条 ---------- */
+.toast{position:fixed;z-index:50;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);
+ padding:12px 16px;font-size:24px;line-height:1.2;text-align:left;background:var(--panel);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--line);
+ animation:toast-in .2s steps(2) both}
+@keyframes toast-in{from{transform:translate(-50%,12px)}to{transform:translate(-50%,0)}}

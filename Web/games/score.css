@@ -1,0 +1,66 @@
+/* ---------- 计分板 ---------- */
+/* --cw 一张卡片的宽度，--cols 列数，--tw 整体宽度；都由脚本算成整数像素 */
+.sc{--cw:200px;--cols:2;--tw:412px;display:grid;gap:16px;justify-content:center;align-content:start;padding:20px 12px 24px}
+.sc>*{width:var(--tw)}
+.sc b{font-weight:400}
+.sc input{display:block;width:100%;min-width:0;height:36px;margin:0;padding:0 6px;font:inherit;font-size:24px;line-height:1;color:var(--ink);background:var(--panel);border:2px solid var(--ink);border-radius:0;outline:none;-webkit-user-select:text;user-select:text;-webkit-appearance:none;appearance:none}
+.sc input::placeholder{color:var(--line);opacity:1}
+.sc input:focus{border-color:var(--red);box-shadow:inset 0 0 0 2px var(--hi)}
+.sc input.sc-bad{border-color:var(--red);background:var(--bad)}
+
+.sc-bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.sc-acts{display:flex;gap:8px}
+.sc-acts .btn{padding:0 10px}
+.sc-target{display:flex;align-items:center;gap:8px;margin-left:auto}
+.sc-target input{width:96px}
+
+.sc-boardwrap{position:relative}
+.sc-cards{display:grid;grid-template-columns:repeat(var(--cols),var(--cw));gap:12px}
+.sc-card{--pc:var(--red);display:grid;gap:10px;align-content:start;padding:18px 10px 12px;background:var(--panel);border:2px solid var(--ink);box-shadow:inset 0 8px 0 var(--pc),4px 4px 0 var(--line)}
+.sc-card.lead{background:var(--hi)}
+.sc-head{display:grid;grid-template-columns:24px 1fr auto;gap:6px;align-items:center}
+.sc-sw{width:24px;height:36px;background:var(--pc);border:2px solid var(--ink)}
+.sc-del{display:flex;align-items:center;justify-content:center;width:28px;height:36px;color:var(--mid)}
+.sc-del svg{width:24px;height:24px}
+@media(hover:hover){.sc-del:hover{background:var(--soft)}}
+.sc-scorebox{position:relative;display:flex;align-items:center;justify-content:center;height:48px}
+.sc-score{font-size:36px;line-height:1;white-space:nowrap}
+.sc.big .sc-scorebox{height:60px}
+.sc.big .sc-score{font-size:48px}
+.sc-crown{position:absolute;left:0;top:calc(50% - 12px)}
+.sc-pm{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sc-pm .btn{padding:0;font-size:24px}
+.sc-custom{display:grid;grid-template-columns:1fr auto;gap:8px}
+.sc-custom .btn{padding:0 10px}
+.sc-roundin{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:center}
+.sc-confirm{display:none;grid-template-columns:1fr 1fr;gap:8px}
+.sc-confirm .btn{padding:0}
+.sc-card.confirm .sc-confirm{display:grid}
+.sc-card.confirm .sc-pm,.sc-card.confirm .sc-custom,.sc-card.confirm .sc-roundin{display:none}
+.sc-winbtns{display:flex;gap:12px}
+.sc-commit{width:var(--tw)}
+
+.sc-histwrap{max-height:340px;overflow:auto;background:var(--panel);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--line)}
+.sc-hist{width:100%;border-collapse:collapse;line-height:1}
+.sc-hist th,.sc-hist td{height:30px;padding:0 8px;text-align:right;white-space:nowrap;font-weight:400;border-bottom:1px solid var(--soft)}
+.sc-hist tbody th,.sc-hist tfoot th{text-align:left;color:var(--mid)}
+.sc-hist thead th{position:sticky;top:0;background:var(--panel);border-bottom:2px solid var(--ink)}
+.sc-hist thead th span{display:inline-block;max-width:96px;overflow:hidden;text-overflow:ellipsis;vertical-align:middle;padding-left:16px;box-shadow:inset 10px 0 0 var(--pc)}
+.sc-hist td.up{color:var(--green)}
+.sc-hist td.down{color:var(--red)}
+.sc-hist tr.adj th{color:var(--line)}
+.sc-hist tfoot th,.sc-hist tfoot td{position:sticky;bottom:0;background:var(--soft);border-top:2px solid var(--ink);border-bottom:0;height:36px;font-size:24px}
+.sc-hist tfoot th{font-size:12px}
+
+/* 窄屏：工具条分两行，目标分靠右 */
+.sc:not(.wide) .sc-bar{gap:8px}
+.sc:not(.wide) .sc-acts{flex:1;justify-content:flex-end}
+.sc:not(.wide) .sc-target{margin-left:0}
+/* 卡片较窄时：色块和删除钮再收一点，给名字多留地方 */
+.sc:not(.big) .sc-card{padding-left:8px;padding-right:8px}
+.sc:not(.big) .sc-head{grid-template-columns:16px 1fr auto;gap:4px}
+.sc:not(.big) .sc-sw{width:16px}
+.sc:not(.big) .sc-del{width:24px}
+.sc:not(.big) .sc-name{padding:0 4px}
+/* 英文、日文的按钮比中文长：窄屏上放不下就换行 */
+html:not(:lang(zh)) .sc-winbtns{flex-wrap:wrap;justify-content:center}

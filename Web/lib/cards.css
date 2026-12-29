@@ -1,0 +1,58 @@
+/* ---------- 纸牌游戏共用（空当接龙、蜘蛛纸牌）：牌的长相和纸牌接龙一样 ---------- */
+/* --w --h 是一张牌的宽高，--bw --bh 是牌桌的宽高，都由脚本按窗口大小算成整数像素 */
+.cd-app{--w:48px;--h:67px;--bw:372px;--bh:400px;--tw:372px;--fs:12px;--si:9px;--bi:27px;--bx:8px;--by:26px;display:grid;gap:10px;justify-content:center;align-content:start;padding:12px 8px 16px}
+.cd-top{display:flex;align-items:center;justify-content:space-between;gap:12px;width:var(--tw);min-height:36px}
+.cd-stats{display:flex;align-items:center;gap:12px;margin-left:auto}
+.cd-stat{display:flex;align-items:center;gap:4px}
+.cd-tight .cd-stat .g-label{display:none}
+.cd-clock{min-width:60px;text-align:right}
+.cd-defs{position:absolute}
+.cd-defs rect{fill:var(--panel)}
+
+.cd-wrap{position:relative;width:var(--bw);justify-self:center}
+.cd-board{position:relative;width:var(--bw);height:var(--bh)}
+.cd-slot{position:absolute;display:flex;align-items:center;justify-content:center;width:var(--w);height:var(--h);border:2px dashed var(--line)}
+.cd-slot svg{width:var(--bi);height:var(--bi);opacity:.45}
+
+.cd-card{position:absolute;width:var(--w);height:var(--h);background:var(--panel);border:2px solid var(--ink);color:var(--ink);cursor:pointer;touch-action:none}
+.cd-card.cd-red{color:var(--red)}
+.cd-idx{position:absolute;left:2px;top:2px;display:flex;align-items:center;gap:1px;height:var(--fs);font-size:var(--fs);line-height:1;pointer-events:none}
+.cd-idx svg{width:var(--si);height:var(--si)}
+.cd-big{position:absolute;left:var(--bx);top:var(--by);pointer-events:none}
+.cd-big svg{width:var(--bi);height:var(--bi)}
+.cd-back{position:absolute;left:2px;top:2px;width:calc(var(--w) - 8px);height:calc(var(--h) - 8px);background:var(--blue);pointer-events:none}
+.cd-card:not(.cd-down) .cd-back{display:none}
+.cd-card.cd-down{cursor:default;touch-action:auto}
+.cd-card.cd-down .cd-idx,.cd-card.cd-down .cd-big{display:none}
+.cd-card.cd-pile{cursor:pointer;box-shadow:2px 2px 0 var(--line)}
+.cd-card.cd-drag{box-shadow:4px 4px 0 var(--line)}
+/* 压得很紧的一列换小角标 */
+.cd-card.cd-sm .cd-idx{height:12px;font-size:12px}
+.cd-card.cd-sm .cd-idx svg{width:9px;height:9px}
+/* 很窄的牌（手机上十列）：点数在上、小花色在下，叠在左上角 */
+.cd-stack .cd-idx{flex-direction:column;align-items:flex-start;gap:1px;height:auto}
+.cd-stack .cd-big{display:none}
+.cd-tgt{outline:3px solid var(--yellow)}
+.cd-no{animation:cd-no .24s steps(1)}
+@keyframes cd-no{0%{transform:translateX(-3px)}33%{transform:translateX(3px)}66%{transform:translateX(-3px)}100%{transform:none}}
+
+.cd-side{display:grid;gap:10px;align-content:start;width:var(--tw)}
+.cd-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cd-tools .btn{padding:0}
+.cd-tally,.cd-help{margin:0;color:var(--mid);line-height:1.5}
+.cd-tally{min-height:18px;text-align:center}
+.cd-help{line-height:1.7}
+@media(hover:none){.cd-help{display:none}}
+
+/* 宽屏：牌桌在左，计数和按钮在右 */
+.cd-app.cd-wide{grid-template-columns:auto 212px;grid-template-rows:auto 1fr;gap:16px 28px;padding:20px 12px 24px}
+.cd-wide .cd-wrap{grid-column:1;grid-row:1/span 2}
+.cd-wide .cd-top{grid-column:2;grid-row:1;width:212px;flex-direction:column-reverse;align-items:stretch;gap:16px}
+.cd-wide .cd-stats{justify-content:space-between;margin-left:0}
+.cd-wide .cd-stat{flex-direction:column;align-items:flex-start;gap:6px}
+.cd-wide .cd-stat+.cd-stat{align-items:flex-end}
+.cd-wide .seg button{flex:1}
+.cd-wide .cd-side{grid-column:2;grid-row:2;width:212px;gap:12px}
+.cd-wide .cd-tools{grid-template-columns:1fr}
+.cd-wide .cd-tally{min-height:0;text-align:left}
+.cd-wide .cd-tally:empty{display:none}

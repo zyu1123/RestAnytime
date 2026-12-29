@@ -1,0 +1,48 @@
+/* ---------- 贪吃蛇 ---------- */
+/* --c 一格的边长，--e 眼睛大小，--o 留边；都是脚本算好的整数像素 */
+.sn{--c:24px;--e:4px;--o:5px;--w:calc(var(--c)*20 + 4px)}
+.sn>*{width:var(--w)}
+.sn b{font-weight:400}
+.sn-stats{display:flex;align-items:baseline;gap:8px}
+.sn-stats .g-num+.g-label{margin-left:8px}
+/* 英文、日文的速度按钮比中文宽：顶栏放不下时换成 12px（按顶栏实际宽度判断） */
+.sn>.g-top{container-type:inline-size}
+@container (max-width:349px){html:lang(en) .sn .seg button{font-size:12px}}
+@container (max-width:339px){html:lang(ja) .sn .seg button{font-size:12px}}
+
+.sn-wrap{position:relative;touch-action:none}
+.sn-board{display:grid;grid-template-columns:repeat(20,var(--c));grid-auto-rows:var(--c);background:var(--panel);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--line)}
+.sn-c{position:relative;display:block}
+.sn-c.sn-o{background:color-mix(in srgb,var(--soft) 45%,var(--panel))}
+.sn-c.sn-b{background:var(--green);box-shadow:inset 0 0 0 1px var(--panel)}
+.sn-c.sn-h{background:var(--ink);box-shadow:inset 0 0 0 1px var(--panel)}
+.sn-c.sn-h.sn-x{background:var(--red)}
+.sn-c.sn-f{background:var(--red);box-shadow:inset 0 0 0 var(--o) var(--panel)}
+.sn-c.sn-f.sn-o{box-shadow:inset 0 0 0 var(--o) color-mix(in srgb,var(--soft) 45%,var(--panel))}
+/* 蛇头的两只眼睛，跟着前进方向换位置 */
+.sn-h::before,.sn-h::after{content:"";position:absolute;width:var(--e);height:var(--e);background:var(--panel)}
+.sn-board[data-dir=up] .sn-h::before{top:var(--o);left:var(--o)}
+.sn-board[data-dir=up] .sn-h::after{top:var(--o);right:var(--o)}
+.sn-board[data-dir=down] .sn-h::before{bottom:var(--o);left:var(--o)}
+.sn-board[data-dir=down] .sn-h::after{bottom:var(--o);right:var(--o)}
+.sn-board[data-dir=left] .sn-h::before{left:var(--o);top:var(--o)}
+.sn-board[data-dir=left] .sn-h::after{left:var(--o);bottom:var(--o)}
+.sn-board[data-dir=right] .sn-h::before{right:var(--o);top:var(--o)}
+.sn-board[data-dir=right] .sn-h::after{right:var(--o);bottom:var(--o)}
+
+.sn-tip{position:absolute;left:0;right:0;top:66%;z-index:1;display:flex;justify-content:center;margin:0;pointer-events:none}
+.sn-tip span{padding:8px 12px;line-height:1;white-space:nowrap;color:var(--mid);background:var(--panel);border:2px solid var(--line)}
+.sn .g-over b:empty{display:none}
+
+/* 触屏上的方向键：上面一个，下面一排三个 */
+.sn-pad{display:none;grid-template-columns:repeat(3,64px);grid-auto-rows:48px;gap:6px;justify-content:center;touch-action:none}
+.sn-pad .btn{width:64px;height:48px;padding:0}
+.sn-pad [data-dir=up]{grid-column:2}
+.sn-pad [data-dir=left]{grid-column:1;grid-row:2}
+.sn-pad [data-dir=down]{grid-column:2;grid-row:2}
+.sn-pad [data-dir=right]{grid-column:3;grid-row:2}
+.sn-help{margin:0;color:var(--mid)}
+@media(hover:none){
+ .sn-pad{display:grid}
+ .sn-help{display:none}
+}

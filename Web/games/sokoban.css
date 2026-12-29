@@ -1,0 +1,52 @@
+/* ---------- 推箱子 ---------- */
+/* --w/--h 是舞台（放棋盘的固定区域）的大小，由脚本按窗口算出；棋盘本身按 16px 的整数倍放大 */
+.sk{--w:320px;--h:288px;--lv:32px}
+.sk-defs{position:absolute}
+.sk-top{width:var(--w);flex-wrap:wrap}
+.sk-nav{display:flex;align-items:center;gap:8px}
+.sk-name{min-width:84px;text-align:center}
+/* 英文、日文的标题更长：放不下时步数换到下一行，靠右 */
+.sk-stat{display:flex;align-items:baseline;gap:6px;margin-left:auto}
+.sk-best{margin-right:6px}
+.sk-best:empty{display:none}
+.sk-moves{min-width:24px;text-align:right}
+
+.sk-stage{position:relative;width:var(--w);height:var(--h);touch-action:none}
+.sk-board{position:absolute}
+
+.sk-side{display:grid;gap:12px;align-content:start;width:var(--w)}
+.sk-ctl{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.sk-tools{display:flex;gap:8px}
+.sk-tools .btn{min-width:84px}
+.sk-dpad{display:none;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,48px);gap:6px;touch-action:none}
+.sk-dpad .btn{width:48px;height:48px;padding:0}
+.sk-dpad [data-d=u]{grid-area:1/2}
+.sk-dpad [data-d=l]{grid-area:2/1}
+.sk-dpad [data-d=d]{grid-area:2/2}
+.sk-dpad [data-d=r]{grid-area:2/3}
+.sk-levels{display:grid;grid-template-columns:repeat(10,var(--lv));gap:4px}
+.sk-lv{height:32px;font-size:24px;line-height:1;background:var(--panel);border:2px solid var(--ink)}
+.sk-lv.done{background:var(--green);color:var(--on-accent)}
+.sk-lv.cur{background:var(--ink);color:var(--panel)}
+.sk-lv.cur.done{box-shadow:inset 0 -4px 0 var(--green)}
+@media(hover:hover){.sk-lv:hover:not(.cur,.done){background:var(--soft)}}
+.sk-help{margin:0;color:var(--mid);line-height:1.7}
+/* 触屏：显示方向键，两个工具按钮叠起来放在左手边 */
+@media(hover:none),(pointer:coarse){
+ .sk-dpad{display:grid}
+ .sk-tools{flex-direction:column}
+ .sk-help{display:none}
+}
+
+/* 宽屏：棋盘在左，工具和选关在右 */
+.sk.wide{grid-template-columns:auto 212px;column-gap:28px}
+.sk.wide .sk-top{grid-column:1;grid-row:1}
+.sk.wide .sk-stage{grid-column:1;grid-row:2}
+.sk.wide .sk-side{grid-column:2;grid-row:2;width:212px}
+.sk.wide .sk-ctl{flex-direction:column;align-items:center}
+.sk.wide .sk-tools{display:grid;grid-template-columns:1fr 1fr;width:100%}
+.sk.wide .sk-tools .btn{min-width:0}
+.sk.wide .sk-levels{grid-template-columns:repeat(5,36px);gap:8px}
+.sk.wide .sk-lv{height:36px}
+/* 日文的「元に戻す」「やり直し」四个字，宽屏右栏里两个并排会顶到边框，改成一行一个 */
+html:lang(ja) .sk.wide .sk-tools{grid-template-columns:1fr}

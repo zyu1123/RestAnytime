@@ -1,0 +1,56 @@
+/* ---------- 纸牌接龙 ---------- */
+/* --w --h 是一张牌的宽高，--bw 是牌桌的宽度，都由脚本按窗口大小算成整数像素 */
+.so-app{--w:48px;--h:67px;--bw:372px;--tw:372px;--fs:12px;--si:9px;--bi:27px;--ai:24px;--bx:8px;--by:26px;display:grid;gap:10px;justify-content:center;align-content:start;padding:12px 8px 16px}
+.so-top{display:flex;align-items:center;justify-content:space-between;gap:12px;width:var(--tw)}
+.so-tight .so-stat .g-label{display:none}
+.so-stats{display:flex;align-items:center;gap:12px}
+.so-stat{display:flex;align-items:center;gap:4px}
+.so-clock{min-width:60px;text-align:right}
+.so-defs{position:absolute}
+.so-defs rect{fill:var(--panel)}
+
+.so-wrap{position:relative;width:var(--bw);justify-self:center}
+.so-board{position:relative;width:var(--bw)}
+.so-slot{position:absolute;display:flex;align-items:center;justify-content:center;width:var(--w);height:var(--h);border:2px dashed var(--line)}
+.so-slot svg{width:var(--bi);height:var(--bi);opacity:.45}
+.so-slot[data-p=s] svg{display:none;width:var(--ai);height:var(--ai);opacity:1}
+.so-slot[data-p=s] rect{fill:var(--mid)}
+.so-slot.so-again{cursor:pointer}
+.so-slot.so-again svg{display:block}
+
+.so-card{position:absolute;width:var(--w);height:var(--h);background:var(--panel);border:2px solid var(--ink);color:var(--ink);cursor:pointer;touch-action:none}
+.so-card.so-red{color:var(--red)}
+.so-idx{position:absolute;left:2px;top:2px;display:flex;align-items:center;gap:1px;height:var(--fs);font-size:var(--fs);line-height:1;pointer-events:none}
+.so-idx svg{width:var(--si);height:var(--si)}
+.so-big{position:absolute;left:var(--bx);top:var(--by);pointer-events:none}
+.so-big svg{width:var(--bi);height:var(--bi)}
+.so-back{position:absolute;left:2px;top:2px;width:calc(var(--w) - 8px);height:calc(var(--h) - 8px);background:var(--blue);pointer-events:none}
+.so-card:not(.so-down) .so-back{display:none}
+.so-card.so-down{cursor:default;touch-action:auto}
+.so-card.so-down .so-idx,.so-card.so-down .so-big{display:none}
+.so-card.so-stock{cursor:pointer;box-shadow:2px 2px 0 var(--line)}
+.so-card.so-drag{box-shadow:4px 4px 0 var(--line)}
+.so-tgt{outline:3px solid var(--yellow)}
+.so-no{animation:so-no .24s steps(1)}
+@keyframes so-no{0%{transform:translateX(-3px)}33%{transform:translateX(3px)}66%{transform:translateX(-3px)}100%{transform:none}}
+
+.so-side{display:grid;gap:10px;align-content:start;width:var(--tw)}
+.so-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.so-tools .btn{padding:0}
+.so-tally,.so-help{margin:0;color:var(--mid);line-height:1.5}
+.so-tally{min-height:18px;text-align:center}
+.so-help{line-height:1.7}
+@media(hover:none){.so-help{display:none}}
+
+/* 宽屏：牌桌在左，计时和按钮在右 */
+.so-app.so-wide{grid-template-columns:auto 212px;grid-template-rows:auto 1fr;gap:16px 28px;padding:20px 12px 24px}
+.so-wide .so-wrap{grid-column:1;grid-row:1/span 2}
+.so-wide .so-top{grid-column:2;grid-row:1;width:212px;flex-direction:column-reverse;align-items:stretch;gap:16px}
+.so-wide .so-stats{justify-content:space-between}
+.so-wide .so-stat{flex-direction:column;align-items:flex-start;gap:6px}
+.so-wide .so-stat+.so-stat{align-items:flex-end}
+.so-wide .seg button{flex:1}
+.so-wide .so-side{grid-column:2;grid-row:2;width:212px;gap:12px}
+.so-wide .so-tools{grid-template-columns:1fr}
+.so-wide .so-tally{min-height:0;text-align:left}
+.so-wide .so-tally:empty{display:none}

@@ -1,0 +1,41 @@
+/* ---------- 数字合并 ---------- */
+/* --c 是一格的边长（整数像素，脚本算）；棋盘总宽 = 4 格 + 5 条 6px 的缝 + 边框 */
+.mg{--c:84px;--w:calc(var(--c)*4 + 34px)}
+.mg>*{width:var(--w)}
+.mg b{font-weight:400}
+.mg-stat{display:flex;align-items:baseline;gap:8px}
+
+.mg-wrap{position:relative;touch-action:none}
+.mg-board{display:grid;grid-template-columns:repeat(4,var(--c));grid-auto-rows:var(--c);gap:6px;padding:6px;background:var(--soft);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--line)}
+.mg-cell{display:flex;align-items:center;justify-content:center;overflow:hidden;background:color-mix(in srgb,var(--line) 38%,var(--soft));line-height:1}
+.mg-cell.mg-t{position:relative;border:2px solid var(--ink);background:var(--panel);color:var(--ink)}
+.mg-cell.mg-f48{font-size:48px}
+.mg-cell.mg-f36{font-size:36px}
+.mg-cell.mg-f24{font-size:24px}
+.mg-cell.mg-f12{font-size:12px}
+/* 色阶：浅底深字 → 暖色 → 红 → 绿 → 蓝 → 墨，全部从主题变量里取 */
+.mg-cell.mg-t2{background:var(--hi)}
+.mg-cell.mg-t3{background:var(--bad)}
+.mg-cell.mg-t4{background:color-mix(in srgb,var(--red) 38%,var(--panel))}
+.mg-cell.mg-t5{background:color-mix(in srgb,var(--yellow) 55%,var(--red));color:var(--on-accent)}
+.mg-cell.mg-t6{background:var(--red);color:var(--on-accent)}
+.mg-cell.mg-t7{background:color-mix(in srgb,var(--green) 38%,var(--panel))}
+.mg-cell.mg-t8{background:var(--green);color:var(--on-accent)}
+.mg-cell.mg-t9{background:color-mix(in srgb,var(--blue) 38%,var(--panel))}
+.mg-cell.mg-t10{background:var(--blue);color:var(--on-accent)}
+.mg-cell.mg-t11{background:var(--ink);color:var(--hi)}
+.mg-cell.mg-t12{background:var(--ink);color:var(--panel);box-shadow:inset 0 0 0 3px var(--yellow)}
+/* 新出现的方块从中间“长”出来，合并的方块闪一下粗边；都是硬切的两三帧 */
+@keyframes mg-pop{from{clip-path:inset(34%)}50%{clip-path:inset(17%)}to{clip-path:inset(0)}}
+@keyframes mg-hit{from,to{outline:4px solid var(--ink)}}
+.mg-cell.mg-pop{animation:mg-pop .12s steps(1)}
+.mg-cell.mg-hit{z-index:1;animation:mg-hit .1s steps(1)}
+@media(prefers-reduced-motion:reduce){.mg-cell.mg-pop,.mg-cell.mg-hit{animation:none}}
+
+.mg .g-over b:empty{display:none}
+.mg-row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.mg-tools{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+/* 日文的「やめますか？」在窄屏上比按钮宽一点：去掉左右留白 */
+html:lang(ja) .mg-tools .btn{padding:0}
+.mg-help{margin:0;color:var(--mid)}
+@media(hover:none){.mg-help{display:none}}

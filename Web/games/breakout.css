@@ -1,0 +1,40 @@
+/* ---------- 打砖块 ---------- */
+/* --fw 场地（含边框）的宽度，由脚本按整数倍放大后算出 */
+.bo{--fw:326px}
+.bo>*{width:var(--fw)}
+.bo b{font-weight:400}
+.bo-lv{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.bo-lives{display:flex;gap:2px}
+.bo-stats{display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+.bo:not(.wide) .bo-wo{display:none}
+.bo-stats .g-num+.g-label{margin-left:6px}
+
+.bo-stage{position:relative;touch-action:none}
+.bo-field{display:block;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--line);background:var(--panel);box-sizing:content-box;image-rendering:pixelated}
+.bo-tip{position:absolute;left:0;right:0;top:58%;z-index:1;display:flex;justify-content:center;margin:0;pointer-events:none}
+.bo-tip span{padding:8px 12px;line-height:1;white-space:nowrap;color:var(--mid);background:var(--panel);border:2px solid var(--line)}
+.bo .g-over b:empty{display:none}
+.bo .g-over .bo-new2{height:36px;font-size:12px}
+
+.bo-side{display:grid;gap:12px;align-content:start}
+.bo-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bo-tools .btn{height:40px;padding:0;font-size:24px}
+.bo-help,.bo-note{margin:0;color:var(--mid);line-height:1.7}
+.bo.wide .bo-note,.bo-note:empty{display:none}
+@media(hover:none),(pointer:coarse){.bo-help{display:none}}
+/* 窗口矮的时候场地只能放大一倍，比上下两栏的字还窄：竖屏时这两栏至少 --tw 宽（脚本算好），场地居中；面板也收小一号 */
+.bo:not(.wide){justify-items:center}
+.bo:not(.wide)>.bo-top,.bo:not(.wide)>.bo-side{width:max(var(--fw),var(--tw,0px))}
+.bo.tiny .g-over>div{gap:8px;padding:12px}
+.bo.tiny .g-over strong{font-size:24px}
+
+/* 宽屏：场地在左，关卡、分数和按钮在右 */
+.bo.wide{grid-template-columns:auto 212px;grid-template-rows:auto 1fr;column-gap:28px}
+.bo.wide .bo-top{grid-column:2;grid-row:1;width:212px;flex-direction:column;align-items:stretch;gap:12px}
+.bo.wide .bo-stage{grid-column:1;grid-row:1/span 2}
+.bo.wide .bo-side{grid-column:2;grid-row:2;width:212px}
+.bo.wide .bo-tools{grid-template-columns:1fr}
+.bo.wide .bo-lv{flex-wrap:wrap;justify-content:space-between}
+.bo.wide .bo-stats{display:grid;grid-template-columns:auto 1fr;row-gap:8px;align-items:baseline}
+.bo.wide .bo-stats .g-num{text-align:right}
+.bo.wide .bo-stats .g-num+.g-label{margin-left:0}

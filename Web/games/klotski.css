@@ -1,0 +1,66 @@
+/* ---------- 华容道 ---------- */
+/* --c 一格的边长，--bw/--bh 棋盘大小，--sw 整体宽度：都由脚本按窗口算成整数像素 */
+.kl{--c:64px;--bw:264px;--bh:328px;--sw:340px}
+.kl b{font-weight:400}
+.kl-top{width:var(--sw)}
+.kl-nav{display:flex;align-items:center;gap:8px}
+.kl-name{min-width:96px;text-align:center}
+.kl-stat{display:flex;align-items:baseline;gap:6px}
+.kl-moves{min-width:36px}
+
+.kl-wrap{position:relative;width:var(--sw)}
+/* 棋盘四周是墙，只有底边中间两格是出口 */
+.kl-frame{position:relative;width:calc(var(--bw) + 4px);margin:0 auto;border:2px solid var(--ink);border-bottom:0;box-shadow:4px 4px 0 var(--line)}
+.kl-frame::before,.kl-frame::after{content:"";position:absolute;bottom:-2px;width:calc(var(--c) + 6px);height:2px;background:var(--ink)}
+.kl-frame::before{left:-2px}
+.kl-frame::after{right:-2px}
+.kl-board{position:relative;width:var(--bw);height:var(--bh);overflow:hidden;background:var(--soft);touch-action:none}
+.kl-exit{margin:6px 0 0;text-align:center;color:var(--mid);line-height:1}
+
+/* 棋子：平涂色块 + 右下一道深色边 */
+.kl-piece{--kc:var(--blue);position:absolute;display:flex;align-items:center;justify-content:center;gap:2px;
+ background:var(--kc);color:var(--on-accent);border:2px solid var(--ink);box-shadow:inset -3px -3px 0 color-mix(in srgb,var(--kc) 70%,var(--ink));
+ font-size:12px;line-height:1;cursor:grab;touch-action:none}
+.kl-piece span{pointer-events:none}
+.kl-V{flex-direction:column}
+.kl-C{--kc:var(--red)}
+.kl-guan{--kc:var(--green)}
+.kl-S{--kc:color-mix(in srgb,var(--yellow) 55%,var(--panel));color:var(--ink)}
+.kl[data-fs=m] .kl-piece,.kl[data-fs=l] .kl-piece{font-size:24px;gap:4px}
+.kl[data-fs=l] .kl-C{font-size:36px}
+.kl-piece.sel{outline:3px solid var(--yellow);outline-offset:-7px}
+.kl-C.sel,.kl-S.sel{outline-color:var(--ink)}
+.kl-dot{position:absolute;width:8px;height:8px;pointer-events:none;background:var(--mid)}
+.kl-no{animation:kl-no .24s steps(1)}
+@keyframes kl-no{0%{translate:-3px 0}33%{translate:3px 0}66%{translate:-3px 0}100%{translate:none}}
+/* 过关：曹操从出口走出去 */
+.kl-out{animation:kl-out .6s steps(4) forwards}
+@keyframes kl-out{to{translate:0 calc(var(--c) * 2 + 8px)}}
+
+.kl-side{display:grid;gap:12px;align-content:start;width:var(--sw)}
+.kl-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kl-tools .btn{padding:0}
+.kl-info{margin:0;color:var(--mid)}
+.kl-levels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kl-lv{height:36px;padding:0;font-size:24px;line-height:1;white-space:nowrap;background:var(--panel);border:2px solid var(--ink)}
+.kl-lv.done{background:var(--green);color:var(--on-accent)}
+.kl-lv.cur{background:var(--ink);color:var(--panel)}
+.kl-lv.cur.done{box-shadow:inset 0 -4px 0 var(--green)}
+@media(hover:hover){.kl-lv:hover:not(.cur,.done){background:var(--soft)}}
+.kl-help{margin:0;color:var(--mid);line-height:1.7}
+@media(hover:none){.kl-help{display:none}}
+
+/* 宽屏：棋盘在左，按钮和选关在右 */
+.kl.wide{grid-template-columns:auto 212px;column-gap:28px}
+.kl.wide .kl-top{grid-column:1;grid-row:1}
+.kl.wide .kl-wrap{grid-column:1;grid-row:2}
+.kl.wide .kl-side{grid-column:2;grid-row:2;width:212px}
+.kl.wide .kl-levels{grid-template-columns:1fr 1fr}
+.kl.wide .kl-lv{height:32px;font-size:12px}
+/* 译名比棋子宽时（脚本判断）用小一号的字；英文的关名在三列的选关按钮里也用小字 */
+.kl .kl-piece.kl-tight{font-size:12px}
+html:lang(en) .kl-lv{font-size:12px}
+/* 日文说明文字只在空格和标点处换行，不把一个词拆开 */
+html:lang(ja) .kl-help{word-break:keep-all}
+/* 日文的「元に戻す」「やり直し」四个字，宽屏右栏里两个并排会顶到边框，改成一行一个 */
+html:lang(ja) .kl.wide .kl-tools{grid-template-columns:1fr}

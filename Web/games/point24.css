@@ -1,0 +1,56 @@
+/* ---------- 24 点 ---------- */
+/* --cw/--ch 一张牌的宽高，--cg 牌之间的空隙，--sw 整体宽度：都由脚本按窗口算成整数像素 */
+.p24{--cw:80px;--ch:112px;--cg:12px;--sw:372px}
+.p24 b{font-weight:400}
+.p24-top{width:var(--sw);gap:8px}
+.p24-stat{display:flex;align-items:baseline;gap:4px}
+.p24-clock{min-width:60px;text-align:right}
+
+.p24-stage{position:relative;display:grid;gap:16px;justify-items:center;width:var(--sw);padding:12px 0 4px}
+.p24-cards{display:flex;gap:var(--cg)}
+.p24-card{position:relative;flex:none;width:var(--cw);height:var(--ch);background:var(--panel);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--line);color:var(--ink)}
+.p24-card.red{color:var(--red)}
+.p24-card.res{background:var(--soft)}
+.p24-card.sel{background:var(--hi);transform:translateY(-8px)}
+.p24-card.win{background:var(--hi)}
+.p24-card.bad{background:var(--bad)}
+.p24-card.empty{display:none}
+.p24-card span{pointer-events:none}
+.p24-corner{position:absolute;left:4px;top:4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;line-height:1}
+.p24-corner svg{width:14px;height:14px}
+.p24-big{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:36px;line-height:1}
+.p24[data-big="48"] .p24-big{font-size:48px}
+/* 算出来的数（分数、负数）位数多时缩小 */
+.p24 .p24-big.p24-len4,.p24 .p24-big.p24-len5{font-size:24px}
+.p24 .p24-big.p24-len6{font-size:12px}
+.p24[data-big="48"] .p24-big.p24-len3{font-size:36px}
+.p24-val{position:absolute;right:4px;bottom:4px;font-size:12px;line-height:1;color:var(--mid)}
+@media(hover:hover){.p24-card:not(.sel,.empty,.win,.bad):hover{background:var(--soft)}.p24-card.res:not(.sel,.win,.bad):hover{background:color-mix(in srgb,var(--soft) 60%,var(--line))}}
+
+.p24-ops{display:flex;gap:var(--cg)}
+.p24-op{width:56px;height:48px;padding:0;font-size:36px}
+.p24-log{margin:0;min-height:24px;font-size:24px;line-height:1;text-align:center;color:var(--mid)}
+.p24-log.bad{color:var(--red)}
+.p24 .g-over b.p24-sol{font-size:24px}
+.p24-overbtns{display:flex;gap:12px}
+
+.p24-side{display:grid;gap:12px;align-content:start;width:var(--sw)}
+.p24-tools{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.p24-tools .btn{padding:0}
+.p24-tally{margin:0;color:var(--mid)}
+.p24-tally:empty{display:none}
+.p24-help{margin:0;color:var(--mid);line-height:1.7}
+@media(hover:none){.p24-help{display:none}}
+
+/* 宽屏：牌在左，按钮在右 */
+.p24.wide{grid-template-columns:auto 212px;column-gap:28px}
+.p24.wide .p24-top{grid-column:1;grid-row:1}
+.p24.wide .p24-stage{grid-column:1;grid-row:2}
+.p24.wide .p24-side{grid-column:2;grid-row:2;width:212px}
+.p24.wide .p24-tools{grid-template-columns:1fr 1fr}
+/* 英文、日文的按钮字多：手机上四个按钮排成两行；提示语换行时留出行距 */
+html:not(:lang(zh-CN)) .p24-tools{grid-template-columns:1fr 1fr}
+html:not(:lang(zh-CN)) .p24-log{line-height:1.25;text-wrap:balance}
+/* 日文说明文字只在空格和标点处换行，不把一个词拆开；四个字的按钮在宽屏的窄栏里并排会顶到边框，改成一行一个 */
+html:lang(ja) .p24-help{word-break:keep-all}
+html:lang(ja) .p24.wide .p24-tools{grid-template-columns:1fr}

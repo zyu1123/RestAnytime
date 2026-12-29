@@ -1,0 +1,63 @@
+/* ---------- 黑白棋 ---------- */
+/* --c 是一格的边长，由脚本按窗口大小算出；棋盘总宽 = 8 格 + 7 条 2px 线 + 两层 2px 边框 */
+/* 黑子总是深色、白子总是浅色：暗色模式下把墨色和纸色对调 */
+.ot{--c:48px;--w:calc(var(--c)*8 + 22px);--hint:8px;
+ --ot-felt:color-mix(in srgb,var(--green) 62%,var(--panel));--ot-grid:var(--ink);
+ --ot-dark:var(--ink);--ot-light:var(--panel);--ot-edge:var(--ink);--ot-glint:var(--line);--ot-shade:var(--line)}
+html.dark .ot{--ot-felt:color-mix(in srgb,var(--green) 52%,var(--panel));--ot-grid:var(--bg);
+ --ot-dark:var(--bg);--ot-light:var(--ink);--ot-edge:var(--bg);--ot-glint:var(--mid);--ot-shade:var(--mid)}
+.ot-top{width:var(--w);flex-wrap:wrap;justify-content:flex-start;gap:8px 12px}
+.ot.duo .ot-level,.ot.duo .ot-side{display:none}
+.ot .seg button:disabled{color:var(--line)}
+.ot .seg button[aria-selected=true]:disabled{color:var(--panel)}
+
+.ot-boardwrap{position:relative;width:var(--w)}
+.ot-board{display:grid;grid-template-columns:repeat(8,var(--c));grid-auto-rows:var(--c);gap:2px;padding:2px;
+ background:var(--ot-grid);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--line)}
+.ot-cell{position:relative;display:flex;align-items:center;justify-content:center;background:var(--ot-felt)}
+/* 能落子的格子：当前一方颜色的小方点 */
+.ot-cell.ok::after{content:"";width:var(--hint);height:var(--hint);background:var(--ot-dark)}
+.ot-board.w .ot-cell.ok::after{background:var(--ot-light);box-shadow:0 0 0 2px var(--ot-edge)}
+.ot-board.my .ot-cell.ok{cursor:pointer}
+@media(hover:hover){.ot-board.my .ot-cell.ok:hover::after{width:calc(var(--hint)*2);height:calc(var(--hint)*2)}}
+.ot-cell.cur{box-shadow:inset 0 0 0 3px var(--red)}
+/* 翻面：横向压扁再展开，三帧 */
+.ot-cell.fl svg{animation:ot-flip .27s steps(3,start) both}
+.ot-cell.nw svg{animation:ot-pop .18s steps(2,start) both}
+@keyframes ot-flip{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes ot-pop{from{transform:scale(.5)}to{transform:scale(1)}}
+.ot-banner{position:absolute;left:50%;top:50%;z-index:1;transform:translate(-50%,-50%);padding:12px 16px;white-space:nowrap;
+ font-size:24px;line-height:1;background:var(--panel);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--line);pointer-events:none}
+
+.ot-side-box{display:grid;gap:12px;align-content:start;width:var(--w)}
+.ot-status{display:flex;align-items:center;gap:8px;min-height:28px}
+.ot-chip,.ot-p i{display:flex;padding:2px;background:var(--ot-felt)}
+.ot-score{display:flex;gap:8px;margin-left:auto}
+.ot-p{display:flex;align-items:center;gap:6px;height:28px;padding:0 8px 0 2px;border:2px solid var(--line)}
+.ot-p b{font-size:24px;font-weight:400;line-height:1;min-width:24px;text-align:right}
+.ot-p.on{border-color:var(--ink);background:var(--hi)}
+.ot-note{margin:-4px 0 0;min-height:18px;color:var(--red)}
+.ot:not(.wide) .ot-note:empty{display:none}
+.ot-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ot-tools .btn{padding:0}
+.ot-tally,.ot-help{margin:0;color:var(--mid);line-height:1.7}
+@media(hover:none){.ot-help{display:none}}
+
+/* 宽屏：棋盘在左，设置和按钮在右 */
+.ot.wide{grid-template-columns:auto 212px;column-gap:28px;grid-template-rows:auto 1fr}
+.ot.wide .ot-boardwrap{grid-column:1;grid-row:1/3}
+.ot.wide .ot-top{grid-column:2;grid-row:1;width:212px;flex-direction:column;align-items:stretch;flex-wrap:nowrap}
+.ot.wide .ot-top .seg button{flex:1}
+.ot.wide .ot-side-box{grid-column:2;grid-row:2;width:212px}
+.ot.wide .ot-status{flex-wrap:wrap;row-gap:12px}
+.ot.wide .ot-score{margin-left:0;width:100%}
+.ot.wide .ot-p{flex:1}
+.ot.wide .ot-tools{grid-template-columns:1fr}
+
+/* 竖屏时选项行和按钮区至少占满整行宽（--tw，脚本算好），棋盘居中：窗口矮的时候棋盘很小，跟着棋盘的宽度排，「轮到你」就折行了 */
+.ot:not(.wide){justify-items:center}
+.ot:not(.wide) .ot-top,.ot:not(.wide) .ot-side-box{width:max(var(--w),var(--tw,0px))}
+/* 英文、日文的字比中文长（中文界面不受影响）：选项按钮和「放弃这局？」用 12px，状态行和跳过提示放不下就换行 */
+html:not(:lang(zh)) .ot .seg button,html:not(:lang(zh)) .ot-tools .btn.warn{font-size:12px}
+html:not(:lang(zh)) .ot-status{flex-wrap:wrap;row-gap:8px}
+html:not(:lang(zh)) .ot-banner{width:max-content;max-width:calc(100% - 48px);white-space:normal;text-align:center;line-height:1.25}

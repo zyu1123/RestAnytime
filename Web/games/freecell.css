@@ -1,0 +1,2 @@
+/* ---------- 空当接龙（牌和排版在 lib/cards.css） ---------- */
+.fc-app:not(.cd-wide) .cd-stats{flex:1;justify-content:space-between}

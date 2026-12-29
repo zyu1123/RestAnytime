@@ -1,0 +1,17 @@
+/* ---------- 记忆翻牌 ---------- */
+/* --c 一张牌的边长，--n 每行几张，--bw 牌桌宽，--w 整体宽（都由脚本算成整数像素） */
+.mm{--c:96px;--n:4;--bw:408px;--w:408px}
+.mm>*{width:var(--w)}
+.mm b{font-weight:400}
+.mm-stats{display:flex;align-items:baseline;gap:6px}
+.mm-clock{min-width:66px;margin-left:10px;text-align:right}
+
+.mm-wrap{position:relative;width:var(--bw);justify-self:center}
+.mm-board{display:grid;grid-template-columns:repeat(var(--n),var(--c));grid-auto-rows:var(--c);gap:8px}
+.mm-card{display:flex;align-items:center;justify-content:center;background:var(--soft);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--line)}
+.mm-card.mm-up{background:var(--panel)}
+.mm-card.mm-found{background:none;border-color:var(--line);box-shadow:none;cursor:default}
+.mm-card:active:not(.mm-found,.mm-up){transform:translate(3px,3px);box-shadow:none}
+@media(hover:hover){.mm-card:hover:not(.mm-found,.mm-up){background:color-mix(in srgb,var(--line) 30%,var(--soft))}}
+.mm-best{min-height:18px}
+.mm-new{margin-left:auto}

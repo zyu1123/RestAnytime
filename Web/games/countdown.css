@@ -1,0 +1,68 @@
+/* ---------- 下班倒计时 ---------- */
+/* --w 整列宽，--bw 进度条一块的宽度；都由脚本算成整数像素 */
+.xbd{--w:480px;--bw:16px;display:grid;grid-template-columns:var(--w);gap:16px;justify-content:center;align-content:start;padding:20px 12px 24px}
+.xbd-main{display:grid;gap:14px;padding:16px;background:var(--panel);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--line)}
+.xbd-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.xbd-label{font-size:24px;line-height:1;color:var(--mid)}
+.xbd-date{color:var(--mid)}
+.xbd-big{font-size:48px;line-height:1;white-space:nowrap}
+.xbd-barrow{display:flex;align-items:center;gap:12px}
+.xbd-bar{display:flex;gap:2px;padding:2px;border:2px solid var(--ink);background:var(--panel)}
+.xbd-bar i{display:block;width:var(--bw);height:20px;background:var(--soft)}
+.xbd-bar i.on{background:var(--green)}
+.xbd-bar i.cur{background:var(--yellow)}
+.xbd-pct{flex:1;font-size:24px;font-weight:400;line-height:1;text-align:right}
+.xbd-note{margin:0;color:var(--mid)}
+
+.xbd-rows{list-style:none;margin:0;padding:0;background:var(--panel);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--line)}
+.xbd-rows li{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 16px}
+.xbd-rows li+li{border-top:2px solid var(--soft)}
+.xbd-rows span{flex:none;max-width:50%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:24px;line-height:1.25}
+.xbd-rows small{flex:1;font-size:12px;text-align:right;color:var(--mid);white-space:nowrap;overflow:hidden}
+.xbd-rows b{flex:none;font-size:24px;font-weight:400;line-height:1;text-align:right;white-space:nowrap}
+.xbd-rows li.xbd-today b{color:var(--red)}
+.xbd-open{justify-self:start;height:40px;padding:0 16px;font-size:24px}
+
+/* 设置 */
+.xbd-form{display:grid;gap:12px;padding:16px;background:var(--panel);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--line);outline:none}
+.xbd-f{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:12px}
+.xbd-f>span:first-child{font-size:24px;line-height:1}
+.xbd-f>*:nth-child(2){justify-self:start}
+.xbd-tg{height:36px;padding:0 8px;font-size:24px}
+.xbd-f>.xbd-tg:first-child{width:96px;justify-self:start}
+.xbd-pair{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.xbd-pair i{font-style:normal;font-size:24px;line-height:1}
+.xbd-pair.xbd-off{opacity:.4}
+.xbd-days{display:flex;flex-wrap:wrap;gap:4px}
+.xbd-days .btn{height:36px;font-size:24px;box-shadow:2px 2px 0 var(--line)}
+/* 英文的星期是两个字母，W、M 很宽，按钮放宽一点 */
+html:lang(en) .xbd-days .btn{width:40px}
+.xbd-in{height:36px;min-width:0;padding:0 6px;font:inherit;font-size:24px;line-height:1;color:var(--ink);background:var(--panel);border:2px solid var(--ink);border-radius:0;outline:none;-webkit-user-select:text;user-select:text}
+.xbd-in:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.xbd-in::-webkit-datetime-edit-fields-wrapper{padding:0}
+.xbd-in::-webkit-calendar-picker-indicator{margin-left:4px;cursor:pointer}
+.xbd-in::placeholder{color:var(--line)}
+.xbd-sel{position:relative;display:inline-flex}
+.xbd-sel select{appearance:none;-webkit-appearance:none;padding-right:32px;cursor:pointer}
+.xbd-sel svg{position:absolute;right:10px;top:10px}
+.xbd-fd{align-items:start}
+.xbd-fd>span:first-child{padding-top:6px}
+.xbd-dates{display:grid;gap:8px;justify-self:stretch!important}
+/* 纪念日一项两行：名称 + 删除 / 日期 + 每年 */
+.xbd-d{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding-bottom:8px;border-bottom:2px solid var(--soft)}
+.xbd-name{width:100%}
+.xbd-when{justify-self:start}
+.xbd-del{justify-self:end;font-size:24px}
+.xbd-add{justify-self:start;height:36px;padding:0 12px;font-size:24px}
+.xbd-err{margin:0;color:var(--red)}
+.xbd-err:empty{display:none}
+.xbd-done{justify-self:start;height:40px;padding:0 20px;font-size:24px}
+
+/* 窄屏：设置里的标签放到上面 */
+.xbd-narrow .xbd-f{grid-template-columns:1fr;gap:8px}
+.xbd-narrow .xbd-fd>span:first-child{padding-top:0}
+.xbd-narrow .xbd-rows li{padding:0 12px;gap:8px}
+.xbd-narrow .xbd-main,.xbd-narrow .xbd-form{padding:14px 12px}
+/* 英文、日文的标签比中文长：标签那一列放宽 */
+html:not(:lang(zh)) .xbd:not(.xbd-narrow) .xbd-f{grid-template-columns:132px 1fr}
+html:not(:lang(zh)) .xbd:not(.xbd-narrow) .xbd-f>.xbd-tg:first-child{width:132px}

@@ -1,0 +1,47 @@
+/* ---------- 数织 ---------- */
+/* --c 一格的边长，--x 叉号的边长，--ch 列提示的高度；都由脚本按窗口大小算成整数像素 */
+.ng{--c:28px;--x:15px;--ch:0px;display:grid;gap:12px;justify-content:center;align-content:start;padding:20px 12px 24px}
+.ng-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ng-clock{font-size:24px;line-height:1;min-width:66px;text-align:right}
+
+/* 左上角空着；上面一条是列提示，左边一条是行提示，右下是棋盘 */
+.ng-area{display:grid;grid-template-columns:auto auto;justify-content:center}
+.ng-cols{grid-column:2;grid-row:1;display:flex;gap:2px;padding:0 2px}
+.ng-rows{grid-column:1;grid-row:2;display:flex;flex-direction:column;gap:2px;padding:2px 0}
+.ng-boardbox{grid-column:2;grid-row:2;position:relative}
+.ng-cg{display:flex;gap:1px}
+.ng-rg{display:flex;flex-direction:column;gap:1px}
+.ng-cc{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;width:var(--c);min-height:36px;padding:6px 0 4px;font-size:24px;line-height:1}
+.ng-rc{display:flex;align-items:center;justify-content:flex-end;gap:8px;height:var(--c);min-width:36px;padding:0 6px 0 6px;font-size:24px;line-height:1}
+.ng-cc i,.ng-rc i{font-style:normal}
+.ng.small .ng-cc{gap:0;padding:4px 0 3px;font-size:12px}
+.ng.small .ng-rc{gap:5px;padding:0 5px 0 4px;font-size:12px}
+.ng-cc.hot,.ng-rc.hot{background:var(--hi)}
+.ng-cc.ok,.ng-rc.ok{color:var(--line)}
+
+.ng-board{display:grid;gap:2px;padding:2px;background:var(--ink);box-shadow:4px 4px 0 var(--line);cursor:pointer;touch-action:none;-webkit-touch-callout:none}
+.ng-box{display:grid;grid-template-columns:repeat(5,var(--c));grid-auto-rows:var(--c);gap:1px;background:var(--line)}
+.ng-cell{display:flex;align-items:center;justify-content:center;background:var(--panel);color:var(--mid)}
+.ng-cell.on{background:var(--ink)}
+.ng-cell svg{width:var(--x);height:var(--x)}
+.ng-cell.cur{box-shadow:inset 0 0 0 3px var(--red)}
+.ng-board.done{cursor:default}
+.ng-board.done .ng-cell svg{display:none}
+
+.ng-side{display:grid;gap:12px;align-content:start}
+.ng-mode button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:36px}
+.ng-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ng-tools .btn{height:40px;padding:0;font-size:24px}
+.ng-best{margin:0;color:var(--mid)}
+.ng-best:empty{display:none}
+.ng-help{margin:0;color:var(--mid);line-height:1.7}
+@media(hover:none){.ng-help{display:none}}
+
+/* 宽屏：棋盘在左，工具在右（和棋盘上沿对齐） */
+.ng.wide{grid-template-columns:auto 212px;column-gap:28px}
+.ng.wide .ng-top{grid-column:1;grid-row:1}
+.ng.wide .ng-area{grid-column:1;grid-row:2}
+.ng.wide .ng-side{grid-column:2;grid-row:2;padding-top:var(--ch)}
+.ng.wide .ng-tools{grid-template-columns:1fr}
+/* 日文的「新しいゲーム」六个字，窄屏时按钮正好被字撑满，左右留一点空 */
+html:lang(ja) .ng-tools .btn{padding:0 4px}

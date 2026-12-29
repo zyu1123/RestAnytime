@@ -1,0 +1,55 @@
+/* ---------- 扫雷 ---------- */
+/* --c 一格的边长，--s 小旗 / 地雷图案的边长（7 的整数倍）；由脚本按窗口大小算成整数像素 */
+.mn{--c:32px;--s:21px;display:grid;gap:12px;justify-content:center;align-content:start;padding:20px 12px 24px}
+.mn-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mn-stats{display:flex;align-items:center;gap:12px;font-size:24px;line-height:1}
+.mn-left{display:flex;align-items:center;gap:6px}
+.mn-left b{font-weight:400;min-width:24px}
+.mn-clock{min-width:66px;text-align:right}
+
+/* 没翻开的是一块块茶色小砖，翻开后露出纸面；不画立体边 */
+.mn-boardwrap{position:relative;justify-self:center}
+.mn-board{display:grid;grid-auto-rows:var(--c);gap:1px;border:2px solid var(--ink);background:var(--soft);box-shadow:4px 4px 0 var(--line);-webkit-touch-callout:none}
+.mn-cell{display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--line);font-size:24px;line-height:1;cursor:pointer}
+.mn.small .mn-cell{font-size:12px}
+.mn.big .mn-cell{font-size:36px}
+.mn-cell svg{width:var(--s);height:var(--s)}
+.mn-cell.open{background:var(--panel);cursor:default}
+.mn-cell.flag{background:var(--hi)}
+.mn-cell.boom{background:var(--bad);box-shadow:inset 0 0 0 2px var(--red)}
+.mn-cell.wrong{background:var(--bad)}
+.mn-cell.n1{color:var(--blue)}
+.mn-cell.n2{color:var(--green)}
+.mn-cell.n3{color:var(--red)}
+.mn-cell.n4{color:var(--ink)}
+.mn-cell.n5{color:var(--mid)}
+.mn-cell.n6{color:var(--blue)}
+.mn-cell.n7{color:var(--green)}
+.mn-cell.n8{color:var(--red)}
+.mn-cell[class*=" n"]{cursor:pointer}
+.mn-cell.cur{box-shadow:inset 0 0 0 3px var(--red)}
+.mn-board.over .mn-cell{cursor:default}
+@media(hover:hover){.mn-board:not(.over) .mn-cell:not(.open,.cur):hover{box-shadow:inset 0 0 0 2px var(--ink)}}
+.mn-board:not(.over) .mn-cell:not(.open):active{background:var(--mid)}
+.mn-overbtns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+
+.mn-side{display:grid;gap:12px;align-content:start}
+.mn-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mn-tools .btn{height:40px;padding:0;font-size:24px}
+/* 很窄的屏幕上英文难度按钮放不下，换成 12px */
+@media(max-width:389px){html:lang(en) .mn-levels button{font-size:12px}}
+.mn-best{margin:0;color:var(--mid)}
+.mn-best:empty{display:none}
+.mn-help{margin:0;color:var(--mid);line-height:1.7}
+@media(hover:none){.mn-help{display:none}}
+
+/* 窄屏：棋盘可能比屏幕高，两个按钮贴在底部，随时点得到 */
+.mn:not(.wide) .mn-side{display:contents}
+.mn:not(.wide) .mn-tools{position:sticky;bottom:0;z-index:3;margin:-8px 0 -4px;padding:8px 0 12px;background:var(--bg);box-shadow:6px 0 0 var(--bg),-6px 0 0 var(--bg)}
+
+/* 宽屏：棋盘在左，工具在右 */
+.mn.wide{grid-template-columns:auto 212px;column-gap:28px}
+.mn.wide .mn-top{grid-column:1;grid-row:1}
+.mn.wide .mn-boardwrap{grid-column:1;grid-row:2}
+.mn.wide .mn-side{grid-column:2;grid-row:2}
+.mn.wide .mn-tools{grid-template-columns:1fr}

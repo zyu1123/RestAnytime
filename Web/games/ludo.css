@@ -1,0 +1,77 @@
+/* ---------- 飞行棋 ---------- */
+/* --c 一格的边长（偶数像素），--w 棋盘总宽 = 15 格 + 4px 边框；由脚本按窗口算出 */
+.ld{--c:24px;--w:calc(var(--c)*15 + 4px)}
+.ld b,.ld strong{font-weight:400}
+
+/* 座位条：窄屏在棋盘上方排成一行，宽屏在右边竖着排 */
+.ld-seats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:var(--w)}
+.ld-seat{display:flex;align-items:center;gap:4px;min-width:0;padding:4px;border:2px solid transparent}
+.ld-seat span{display:grid;min-width:0;line-height:1.25;white-space:nowrap}
+.ld-seat small{font-size:12px;color:var(--mid)}
+.ld-seat i{font-style:normal}
+.ld:not(.wide) .ld-seat i{display:none}
+.ld:not(.wide) .ld-seat{justify-content:center}
+.ld-seat.on{background:var(--panel);border-color:var(--ink);box-shadow:3px 3px 0 var(--line)}
+.ld-seat.win{background:var(--hi);border-color:var(--ink)}
+.ld-seat.off{color:var(--line)}
+.ld-seat.off svg{opacity:.35}
+
+.ld-stage{position:relative;width:var(--w)}
+.ld-board{position:relative;width:var(--w);height:var(--w);background:var(--panel);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--line)}
+.ld-svg{position:absolute;left:0;top:0}
+.ld-planes{position:absolute;inset:0}
+/* 掷出去的骰子画在棋盘上面（画布按物理像素画，不让浏览器抹匀）。点一下就收走 */
+.ld-toss{position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;cursor:pointer;image-rendering:pixelated}
+/* 当前这家的机库：粗框一闪一闪 */
+.ld-turnbox{position:absolute;width:calc(var(--c)*6);height:calc(var(--c)*6);box-shadow:inset 0 0 0 4px var(--ink);pointer-events:none;animation:ld-blink 1.2s steps(2,jump-none) infinite}
+@keyframes ld-blink{0%{box-shadow:inset 0 0 0 4px var(--ink)}100%{box-shadow:inset 0 0 0 4px transparent}}
+.ld-pl{position:absolute;width:var(--c);height:var(--c);display:flex;align-items:center;justify-content:center;cursor:default}
+.ld-pl.r1 svg{transform:rotate(90deg)}
+.ld-pl.r2 svg{transform:rotate(180deg)}
+.ld-pl.r3 svg{transform:rotate(270deg)}
+.ld-pl i{position:absolute;right:-2px;bottom:-2px;min-width:12px;padding:0 2px;font-size:12px;font-style:normal;line-height:12px;text-align:center;color:var(--panel);background:var(--ink)}
+/* 能走的飞机：黄底 + 粗框，跳着提示 */
+.ld-pl.mv{cursor:pointer;background:var(--hi);box-shadow:inset 0 0 0 2px var(--ink);z-index:1;animation:ld-hop .8s steps(2,jump-none) infinite}
+.ld-pl.mv.sel{box-shadow:inset 0 0 0 3px var(--red)}
+@keyframes ld-hop{0%{transform:translateY(0)}100%{transform:translateY(-3px)}}
+@media(hover:hover){.ld-pl.mv:hover{box-shadow:inset 0 0 0 3px var(--red)}}
+
+/* 选座位 / 结果面板 */
+.ld-setup>div{padding:16px 16px 20px}
+.ld-rows{display:grid;gap:8px}
+.ld-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ld-sname{display:flex;align-items:center;gap:6px;font-size:24px;line-height:1}
+.ld-setup .seg button{padding:0 6px}
+.ld-setup p{min-height:18px}
+.ld-setup p:empty{display:block}
+.ld-overbtns{display:flex;gap:12px}
+
+.ld-side{display:grid;gap:12px;align-content:start;width:var(--w)}
+.ld-play{display:flex;align-items:center;gap:12px}
+.ld-die{flex:none;display:flex;align-items:center;justify-content:center;width:64px;height:64px;background:var(--die,var(--soft));border:2px solid var(--ink);box-shadow:3px 3px 0 var(--line)}
+.ld-die span{display:block}
+.ld-die:disabled{box-shadow:none}
+.ld-die.ready{cursor:pointer;animation:ld-hop .8s steps(2,jump-none) infinite}
+.ld-die.ready:active{transform:translate(3px,3px);box-shadow:none;animation:none}
+/* 骰子抛到棋盘上去了，手边是空的 */
+.ld-die.out span{visibility:hidden}
+.ld-status{display:grid;gap:6px;min-width:0}
+.ld-turn{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.ld-turn::before{content:"";flex:none;width:16px;height:16px;background:var(--tc,var(--line));border:2px solid var(--ink)}
+.ld-msg{min-height:18px}
+.ld-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ld-tools .btn{padding:0}
+.ld-tally,.ld-help{margin:0;color:var(--mid);line-height:1.7}
+@media(hover:none){.ld-help{display:none}}
+
+/* 宽屏：棋盘在左，座位和骰子在右 */
+.ld.wide{grid-template-columns:auto 212px;column-gap:28px;grid-template-rows:auto 1fr}
+.ld.wide .ld-stage{grid-column:1;grid-row:1/3}
+.ld.wide .ld-seats{grid-column:2;grid-row:1;width:212px;grid-template-columns:1fr;gap:4px}
+.ld.wide .ld-side{grid-column:2;grid-row:2;width:212px}
+.ld.wide .ld-tools{grid-template-columns:1fr}
+
+/* 英文、日文的字比中文长（中文界面不受影响）：「放弃这局？」用 12px，轮到谁和结果面板的按钮放不下就换行 */
+html:not(:lang(zh)) .ld-tools .btn.warn{font-size:12px}
+html:not(:lang(zh)) .ld-turn{white-space:normal;line-height:1}
+html:not(:lang(zh)) .ld-overbtns{flex-wrap:wrap;justify-content:center}

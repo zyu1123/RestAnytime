@@ -1,0 +1,85 @@
+/* ---------- 国际象棋 ---------- */
+/* --c 一格的边长，--p 棋子图的边长（16 的整数倍），--m 棋子在格子里的边距，--s 落点小圆的像素单位；都由脚本按窗口算成整数像素 */
+.ch{--c:44px;--p:32px;--m:6px;--s:2px;--dm:16px;--ring:3px;--bw:calc(var(--c)*8 + 4px);--tw:calc(var(--c)*8 + 20px)}
+/* 白子 = 纸色填充 + 墨色轮廓，黑子 = 墨色填充 + 纸色细节；深色模式下两者对调，白子始终是浅的那一方 */
+.ch{--wf:var(--panel);--wo:var(--ink);--wh:var(--ink);--bf:var(--ink);--bo:var(--ink);--bh:var(--panel)}
+html.dark .ch{--wf:var(--ink);--wo:var(--bg);--wh:var(--bg);--bf:var(--bg);--bo:var(--ink);--bh:var(--ink)}
+.ch-w{--pf:var(--wf);--po:var(--wo);--ph:var(--wh)}
+.ch-b{--pf:var(--bf);--po:var(--bo);--ph:var(--bh)}
+
+.ch-top{width:var(--tw)}
+.ch .seg button:disabled{color:var(--line)}
+.ch .seg button[aria-selected=true]:disabled{color:var(--panel)}
+
+/* 棋盘 + 左边的 8..1 + 下边的 a..h */
+.ch-wrap{display:grid;grid-template-columns:12px var(--bw);grid-template-rows:var(--bw) 12px;gap:6px 4px;width:var(--tw)}
+.ch-ranks{display:grid;grid-template-rows:repeat(8,var(--c));padding-top:2px}
+.ch-files{grid-column:2;display:grid;grid-template-columns:repeat(8,var(--c));padding-left:2px}
+.ch-ranks span,.ch-files span{display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;color:var(--mid)}
+.ch-box{position:relative;width:var(--bw);height:var(--bw)}
+.ch-board{display:grid;grid-template-columns:repeat(8,var(--c));grid-auto-rows:var(--c);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--line);touch-action:none;-webkit-touch-callout:none}
+.ch-sq{position:relative}
+.ch-sq svg{position:absolute;left:var(--m);top:var(--m);width:var(--p);height:var(--p)}
+.ch-sq.l{background:var(--soft)}
+.ch-sq.d{background:var(--line)}
+.ch-sq.l.last{background:color-mix(in srgb,var(--yellow) 38%,var(--soft))}
+.ch-sq.d.last{background:color-mix(in srgb,var(--yellow) 45%,var(--line))}
+.ch-sq.sel{background:var(--yellow)}
+.ch-sq.chk{background:var(--bad);box-shadow:inset 0 0 0 var(--ring) var(--red)}
+.ch-sq.lift svg{visibility:hidden}
+/* 能走到的格子：空格是一颗像素小圆点，能吃的子四周套一圈框 */
+.ch-sq.to::after{content:"";position:absolute;left:var(--dm);top:var(--dm);width:calc(var(--s)*6);height:calc(var(--s)*6);background:color-mix(in srgb,var(--ink) 45%,transparent);
+ clip-path:polygon(var(--s) 0,calc(var(--s)*5) 0,calc(var(--s)*5) var(--s),calc(var(--s)*6) var(--s),calc(var(--s)*6) calc(var(--s)*5),calc(var(--s)*5) calc(var(--s)*5),calc(var(--s)*5) calc(var(--s)*6),var(--s) calc(var(--s)*6),var(--s) calc(var(--s)*5),0 calc(var(--s)*5),0 var(--s),var(--s) var(--s))}
+.ch-sq.cap{box-shadow:inset 0 0 0 var(--ring) color-mix(in srgb,var(--ink) 55%,transparent)}
+.ch-sq.drop{box-shadow:inset 0 0 0 var(--ring) var(--ink)}
+.ch-sq.drop.to::after{display:none}
+.ch-sq.cur{outline:3px solid var(--red);outline-offset:-3px;z-index:1}
+.ch-board.my .ch-sq{cursor:pointer}
+.ch-ghost{position:absolute;left:0;top:0;z-index:4;pointer-events:none}
+.ch-ghost svg{width:var(--p);height:var(--p)}
+
+/* 升变：盖在棋盘上的四个按钮 */
+.ch-promo{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--bg) 70%,transparent)}
+.ch-promo>div{display:grid;gap:12px;justify-items:center;padding:16px 20px;background:var(--panel);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--line)}
+.ch-promo b{font-size:24px;font-weight:400;line-height:1}
+.ch-pick{display:flex;gap:8px}
+.ch-pick .btn{flex-direction:column;gap:4px;height:auto;padding:6px 6px 8px;background:var(--soft)}
+.ch-pick .btn svg{width:var(--p);height:var(--p)}
+.ch-pick .btn span{font-size:12px}
+@media(hover:hover){.ch-pick .btn:hover{background:var(--hi)}}
+.ch .g-over>div{min-width:200px}
+
+/* 状态、按钮、棋谱 */
+.ch-side{display:grid;gap:12px;align-content:start;width:var(--tw)}
+.ch-status{display:flex;align-items:center;gap:8px;min-height:36px}
+.ch-chip{display:flex}
+.ch-chip svg{width:32px;height:32px}
+.ch-turn{white-space:nowrap}
+.ch-turn.chk{color:var(--red)}
+.ch-count{margin-left:auto}
+.ch-status .seg{margin-left:auto}
+.ch-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ch-tools .btn{padding:0}
+.ch-moves{display:flex;flex-wrap:wrap;align-content:flex-start;column-gap:12px;height:66px;overflow-y:auto;padding:4px 6px;background:var(--panel);border:2px solid var(--ink);font-size:12px;line-height:18px;-webkit-user-select:text;user-select:text}
+.ch-pair{display:flex;gap:4px;white-space:nowrap}
+.ch-no{color:var(--mid)}
+.ch-mv{padding:0 2px}
+.ch-mv.now{background:var(--hi)}
+.ch-empty{color:var(--mid)}
+.ch-tally,.ch-help{margin:0;color:var(--mid);line-height:1.7}
+@media(hover:none){.ch-help{display:none}}
+
+/* 窄屏：左右留白少一点，360 宽的手机上格子也有 40px */
+.ch:not(.wide){padding-left:8px;padding-right:8px}
+
+/* 宽屏：棋盘在左；右栏从上到下是设置、状态、按钮、棋谱（棋谱撑满剩下的高度） */
+.ch.wide{grid-template-columns:auto 212px;column-gap:28px;align-items:start}
+.ch.wide .ch-wrap{grid-column:1;grid-row:1}
+.ch.wide .ch-side{grid-column:2;grid-row:1;width:212px;min-height:calc(var(--bw) + 18px);display:flex;flex-direction:column;gap:12px}
+.ch.wide .ch-top{width:auto;flex-direction:column;align-items:stretch;gap:12px}
+.ch.wide .ch-top .seg button{flex:1}
+.ch.wide .ch-tools{grid-template-columns:1fr}
+.ch.wide .ch-moves{flex:1 1 0;height:auto;min-height:72px;display:grid;grid-template-columns:32px 1fr 1fr;align-content:start;padding:4px 8px}
+.ch.wide .ch-pair{display:contents}
+.ch.wide .ch-mv{justify-self:start}
+.ch.wide .ch-empty{grid-column:1/-1}

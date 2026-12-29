@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>RestAnytime</title>
+<link rel="icon" id="favicon" href="data:,">
+<style>
+/*@css*/
+</style>
+<script>
+// 外观选了深色（或者跟随系统而系统是深色）：抢在第一次绘制之前加上，免得先闪一下米黄。其余的在 core.js
+try{const t=JSON.parse(localStorage.getItem('restanytime.theme'));if(t==='dark'||t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('dark')}catch(e){}
+</script>
+</head>
+<body>
+<div id="shell">
+ <header id="bar">
+  <button id="back" class="btn icon-btn" aria-label="返回主页" title="返回主页" hidden></button>
+  <h1 id="title"></h1>
+  <span class="grow"></span>
+  <button id="rulesBtn" class="btn icon-btn" aria-haspopup="dialog" aria-expanded="false" hidden></button>
+  <button id="settingsBtn" class="btn icon-btn"></button>
+  <button id="sound" class="btn icon-btn" aria-pressed="false"></button>
+  <button id="bossBtn" class="btn" title="老板键：切到工作表格；再按一次 Esc 或双击表格返回"><kbd>Esc</kbd><span>老板键</span></button>
+ </header>
+ <main id="view"></main>
+ <div id="rules" class="g-over" hidden></div>
+</div>
+<div id="boss" tabindex="-1" hidden></div>
+<!--@js-->
+</body>
+</html>

@@ -1,0 +1,89 @@
+/* ---------- 抽签转盘 ---------- */
+/* --wv 是转盘画布的宽度（66 个大像素 × 整数倍），由脚本算出 */
+.wh{--wv:330px;--ww:330px;display:grid;gap:12px;justify-content:center;align-content:start;padding:20px 12px 24px}
+.wh b,.wh strong{font-weight:400}
+.wh-top{display:flex;align-items:center;gap:12px;width:var(--ww)}
+.wh input{display:block;width:100%;min-width:0;height:36px;margin:0;padding:0 6px;font:inherit;font-size:24px;line-height:1;color:var(--ink);background:var(--panel);border:2px solid var(--ink);border-radius:0;outline:none;-webkit-user-select:text;user-select:text;-webkit-appearance:none;appearance:none}
+.wh input::placeholder{color:var(--line);opacity:1}
+.wh input:focus{box-shadow:inset 0 0 0 2px var(--hi);border-color:var(--red)}
+.wh input:read-only{color:var(--mid)}
+.wh-field{display:grid;gap:4px}
+.wh .wh-big{font-size:36px;line-height:1;text-align:center;overflow-wrap:anywhere}
+.wh .flash{animation:wh-flash .9s steps(1) both}
+@keyframes wh-flash{0%,33%,66%{background:var(--hi)}17%,50%,83%{background:none}}
+.wh-help{margin:0;color:var(--mid);text-align:center;width:var(--ww)}
+@media(hover:none){.wh-help{display:none}}
+
+/* 转盘 */
+.wh-wheel{display:grid;gap:20px;width:var(--wv)}
+.wh-main{display:grid;gap:12px;justify-items:center;align-content:start}
+.wh-stage{position:relative;width:var(--wv);cursor:pointer}
+.wh-cv{display:block;image-rendering:pixelated}
+.wh-labels{position:absolute;inset:0;pointer-events:none}
+.wh-lab{position:absolute;font-size:12px;line-height:12px;white-space:nowrap}
+.wh-lab.big{font-size:24px;line-height:24px}
+.wh-res{display:grid;gap:8px;justify-items:center;width:100%;min-height:62px}
+.wh-q{color:var(--mid);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wh-res .wh-big{padding:0 8px;max-width:100%}
+.wh-spin{min-width:160px}
+
+.wh-side{display:grid;gap:12px;align-content:start}
+.wh-presets{display:flex;flex-wrap:wrap;gap:8px}
+.wh-chip{display:inline-flex;height:32px;background:var(--panel);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--line)}
+.wh-chip.on{background:var(--ink);color:var(--panel)}
+.wh-chip button{display:flex;align-items:center;height:100%;padding:0 8px;line-height:1}
+.wh-chip .wh-predel{padding:0 6px;border-left:2px solid var(--ink);color:var(--mid)}
+.wh-chip.on .wh-predel{border-left-color:var(--panel);color:var(--panel)}
+.wh-chip .wh-predel.warn{background:var(--red);color:var(--on-accent)}
+@media(hover:hover){.wh-chip:not(.on) button:hover{background:var(--soft)}}
+.wh-opts{display:grid;gap:6px}
+.wh-opt{display:grid;grid-template-columns:12px 1fr 36px;gap:6px;align-items:center}
+.wh-sw{display:block;width:12px;height:36px;border:2px solid var(--ink)}
+.wh-del svg{width:24px;height:24px}
+.wh-optbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wh-optbtns .btn{padding:0 6px}
+
+.wh-histbox{display:grid;gap:8px;align-content:start}
+.wh-histhead{display:flex;align-items:center;justify-content:space-between}
+.wh-histhead .btn{height:28px;padding:0 8px;box-shadow:2px 2px 0 var(--line)}
+.wh-hist{display:grid;gap:0;margin:0;padding:0;list-style:none;border-top:2px solid var(--ink)}
+.wh-hist li{display:flex;align-items:baseline;gap:8px;min-height:30px;padding:6px 4px;border-bottom:2px solid var(--soft)}
+.wh-hist li:first-child{background:var(--hi)}
+.wh-hist b{white-space:nowrap}
+.wh-hist span{margin-left:auto;color:var(--mid);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wh-histbox.empty .wh-hist{border-top-color:var(--line)}
+
+/* 宽屏：转盘在左；选项在右；再宽一点历史单独一列 */
+.wh.wide .wh-wheel{grid-template-columns:var(--wv) 260px;column-gap:28px;width:auto;align-items:start}
+.wh.wide .wh-main{grid-column:1;grid-row:1/3;position:sticky;top:12px}
+.wh.wide .wh-side{grid-column:2;grid-row:1}
+.wh.wide .wh-histbox{grid-column:2;grid-row:2}
+.wh.xl .wh-wheel{grid-template-columns:var(--wv) 260px 200px}
+.wh.xl .wh-histbox{grid-column:3;grid-row:1}
+
+/* 抛硬币 */
+.wh-coinpane{display:grid;gap:16px;justify-items:center;width:min(var(--wv),100%);justify-self:center}
+.wh-coinstage{position:relative;width:128px;height:232px;cursor:pointer}
+.wh-coin{position:absolute;left:0;bottom:24px;width:128px;height:128px}
+.wh-shadow{position:absolute;left:50%;bottom:8px;width:96px;height:8px;background:var(--line);transform:translateX(-50%)}
+.wh-coinres{min-height:36px}
+.wh-flip{min-width:160px}
+.wh-tally{display:flex;align-items:center;gap:16px;font-size:24px;line-height:1}
+.wh-tally .btn{height:32px;font-size:12px;padding:0 8px}
+.wh-seq{margin:0;color:var(--mid);min-height:18px;text-align:center;max-width:100%;overflow-wrap:anywhere}
+
+/* 随机数 */
+.wh-numpane{display:grid;gap:16px;width:min(var(--wv),100%);justify-self:center;align-content:start}
+.wh-numform{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.wh-numbtns{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
+.wh-numbtns .seg button{height:36px}
+.wh-numbtns .btn{height:40px}
+.wh-err{margin:0;min-height:18px;color:var(--red)}
+.wh-nums{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-content:start}
+.wh-nums span{display:flex;align-items:center;justify-content:center;min-width:48px;height:40px;padding:0 8px;font-size:24px;line-height:1;background:var(--panel);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--line)}
+.wh-nums.one span{min-width:120px;height:72px;font-size:48px;padding:0 16px;box-shadow:4px 4px 0 var(--line)}
+.wh-nums.flash{animation:none}
+.wh-nums.flash span{animation:wh-flash .9s steps(1) both}
+.wh-del:disabled svg{opacity:.3}
+/* 拉丁字母（如 L）的竖笔贴着字框左边，居中后落在半像素上会被 overflow 裁掉一列：两边留一点空 */
+html:not(:lang(zh)) .wh-q{padding:0 2px}

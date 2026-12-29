@@ -1,0 +1,40 @@
+/* ---------- 番茄钟 ---------- */
+/* --w 计时这一列的宽度，由脚本算成整数像素；宽屏时设置放在右边 */
+.pomo{--w:360px;--pomo-shine:var(--panel);display:grid;grid-template-columns:var(--w);gap:28px;justify-content:center;align-content:start;padding:20px 12px 24px}
+.pomo.pomo-wide{grid-template-columns:var(--w) 360px;column-gap:40px;padding-top:28px}
+.pomo-timer{display:grid;justify-items:center;align-content:start;gap:16px}
+.pomo-tomato svg{display:block}
+/* 番茄上的高光：深色模式下 --panel 是暗的，改用偏亮的颜色 */
+html.dark .pomo{--pomo-shine:color-mix(in srgb,var(--red) 40%,var(--ink))}
+.pomo-time{font-size:48px;line-height:1}
+.pomo-meta{display:flex;align-items:center;gap:12px;color:var(--mid)}
+.pomo-dots{display:flex;gap:4px}
+.pomo-dots i{display:block;width:12px;height:12px;border:2px solid var(--ink);background:var(--panel)}
+.pomo-dots i.on{background:var(--red)}
+.pomo-ctl{display:flex;gap:8px;margin-top:4px}
+.pomo-ctl .btn{height:44px;padding:0 16px;font-size:24px}
+.pomo-go{min-width:112px}
+.pomo:not(.pomo-run) .pomo-go{background:var(--green)}
+.pomo-help{margin:0;color:var(--mid)}
+@media(hover:none){.pomo-help{display:none}}
+
+.pomo-side{display:grid;gap:8px;align-content:start;padding:16px;background:var(--panel);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--line)}
+.pomo-side h3{display:flex;align-items:baseline;gap:8px;margin:8px 0 0;font-size:12px;font-weight:400;line-height:1.5;color:var(--mid)}
+.pomo-side h3:first-child{margin-top:0}
+.pomo-side h3 small{font-size:12px;color:var(--line)}
+.pomo-row{display:flex;flex-wrap:wrap;align-items:center;column-gap:12px;row-gap:4px;min-height:36px}
+.pomo-row>span:first-child{width:112px;font-size:24px;line-height:1}
+.pomo-step{display:flex;align-items:center}
+.pomo-step .btn{width:32px;height:32px;font-size:24px;box-shadow:2px 2px 0 var(--line)}
+.pomo-step b{min-width:48px;font-size:24px;font-weight:400;line-height:1;text-align:center}
+.pomo-unit{color:var(--mid)}
+.pomo-tg{width:112px;height:36px;padding:0;font-size:24px}
+.pomo-off .pomo-step b,.pomo-off .pomo-unit{color:var(--line)}
+.pomo-next{flex-basis:100%;padding-left:124px;font-size:12px;color:var(--mid)}
+.pomo-next:empty{display:none}
+.pomo-notify{justify-self:start;height:36px;margin-top:8px;padding:0 12px;font-size:24px}
+/* 英文、日文的文字比中文长：标签列放宽一点，按钮收窄一点，实在放不下就换行 */
+html:not(:lang(zh)) .pomo-row>span:first-child,html:not(:lang(zh)) .pomo-tg{width:124px}
+html:not(:lang(zh)) .pomo-next{padding-left:136px}
+html:not(:lang(zh)) .pomo-ctl{flex-wrap:wrap;justify-content:center}
+html:not(:lang(zh)) .pomo-ctl .btn{padding:0 8px}

@@ -1,0 +1,40 @@
+/* ---------- 秒表计时 ---------- */
+/* --w 整列宽，--bw 倒计时进度条一块的宽度，--lh 计次列表的最大高度；都由脚本算成整数像素 */
+.stw{--w:440px;--bw:16px;--lh:320px;display:grid;grid-template-columns:var(--w);gap:16px;justify-content:center;align-content:start;padding:20px 12px 24px}
+.stw-tabs{justify-self:center}
+.stw-pane{display:grid;gap:16px}
+.stw-read{display:grid;justify-items:center;gap:10px;padding:24px 12px 16px;background:var(--panel);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--line)}
+.stw-big{font-size:48px;line-height:1;white-space:nowrap}
+.stw-sub{min-height:18px;font-size:12px;color:var(--mid)}
+.stw-ring .stw-big{color:var(--red);animation:stw-blink 1s steps(1) 6}
+.stw-ring .stw-sub{color:var(--red)}
+@keyframes stw-blink{50%{visibility:hidden}}
+.stw-bar{display:flex;gap:2px;padding:2px;border:2px solid var(--ink);background:var(--panel)}
+.stw-bar i{display:block;width:var(--bw);height:12px;background:var(--soft)}
+.stw-bar i.on{background:var(--blue)}
+.stw-ctl{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stw-ctl .btn{height:48px;font-size:24px}
+.stw-ctl .btn.stw-go{background:var(--green);color:var(--on-accent)}
+.stw-ctl .btn.stw-stop{background:var(--red);color:var(--on-accent)}
+.stw-help{margin:0;color:var(--mid);text-align:center}
+@media(hover:none){.stw-help{display:none}}
+
+.stw-laps{list-style:none;margin:0;padding:0;max-height:var(--lh);overflow:auto;background:var(--panel);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--line)}
+.stw-laps li{display:grid;grid-template-columns:auto 1fr auto 80px;align-items:center;gap:12px;min-height:40px;padding:0 14px}
+.stw-laps li+li{border-top:2px solid var(--soft)}
+.stw-laps span{font-size:12px;color:var(--mid)}
+.stw-laps em{font-style:normal;font-size:12px}
+.stw-laps b{font-size:24px;font-weight:400;line-height:1}
+.stw-laps small{font-size:12px;color:var(--mid);text-align:right}
+.stw-laps .stw-cur b{color:var(--mid)}
+.stw-laps .stw-fast b,.stw-laps .stw-fast em{color:var(--green)}
+.stw-laps .stw-slow b,.stw-laps .stw-slow em{color:var(--red)}
+
+.stw-presets{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.stw-presets .btn{height:40px;padding:0;font-size:24px}
+.stw-custom{display:flex;align-items:center;justify-content:center;gap:8px;font-size:24px;line-height:1}
+.stw-custom span:first-child{margin-right:4px;color:var(--mid)}
+.stw-in{width:72px;height:36px;padding:0 6px;font:inherit;font-size:24px;line-height:1;text-align:right;color:var(--ink);background:var(--panel);border:2px solid var(--ink);border-radius:0;outline:none;-moz-appearance:textfield;appearance:textfield;-webkit-user-select:text;user-select:text}
+.stw-in::-webkit-inner-spin-button,.stw-in::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.stw-in:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.stw-in:disabled{color:var(--line);border-color:var(--line)}

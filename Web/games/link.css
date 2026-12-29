@@ -1,0 +1,53 @@
+/* ---------- 连连看 ---------- */
+/* --c 牌的边长，--gap 牌间距，--m 棋盘外面留给连线的一圈，--ww 整个框的宽；都由脚本算成整数像素 */
+.lk{
+ --c:40px;--gap:4px;--m:14px;--ww:400px;--bw:372px;--tw:372px;
+ /* 牌面用到的颜色 */
+ --lk-ink:var(--ink);--lk-w:var(--panel);--lk-m:var(--line);
+ --lk-o:color-mix(in srgb,var(--red),var(--yellow));
+ --lk-p:color-mix(in srgb,var(--red) 40%,var(--panel));
+ --lk-q:color-mix(in srgb,var(--red) 75%,var(--panel));
+ --lk-v:color-mix(in srgb,var(--red) 45%,var(--blue));
+ --lk-l:color-mix(in srgb,var(--green) 55%,var(--yellow));
+ --lk-k:color-mix(in srgb,var(--blue) 55%,var(--panel));
+}
+html.dark .lk{
+ --lk-ink:var(--bg);--lk-w:var(--ink);--lk-m:color-mix(in srgb,var(--ink) 60%,var(--mid));
+ --lk-p:color-mix(in srgb,var(--red) 60%,var(--ink));--lk-q:var(--red);--lk-k:color-mix(in srgb,var(--blue) 70%,var(--ink));
+}
+.lk-defs{position:absolute}
+.lk-top{width:var(--tw);justify-self:center}
+.lk-clock{min-width:66px;text-align:right}
+
+.lk-wrap{position:relative;width:var(--ww);padding:var(--m);margin:-8px 0;justify-self:center}
+.lk-board{display:grid;grid-auto-rows:var(--c);gap:var(--gap)}
+.lk-t{display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--panel);border:2px solid var(--ink);box-shadow:inset 0 -3px 0 var(--soft)}
+.lk-t.lk-gone{visibility:hidden}
+.lk-t.lk-sel{background:var(--hi);box-shadow:inset 0 0 0 2px var(--ink)}
+.lk-t.lk-fade{background:var(--hi);box-shadow:none}
+.lk-t.lk-cur{box-shadow:inset 0 0 0 3px var(--red)}
+.lk-t.lk-hint{animation:lk-blink .9s steps(2) infinite}
+@keyframes lk-blink{from{background:var(--panel)}to{background:var(--hi);box-shadow:inset 0 0 0 3px var(--red)}}
+@media(hover:hover){.lk-t:not(.lk-sel,.lk-fade):hover{background:var(--soft)}}
+.lk-path{position:absolute;left:0;top:0;z-index:1;pointer-events:none;shape-rendering:crispEdges}
+
+.lk-side{display:grid;gap:12px;align-content:start;width:var(--tw);justify-self:center}
+.lk-tools{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px}
+.lk-tools .btn{height:40px;padding:0;font-size:24px;gap:4px}
+.lk-tools i{font-style:normal;font-size:12px;color:var(--mid)}
+.lk-tools .btn:disabled i{color:inherit}
+.lk-msg,.lk-best,.lk-help{margin:0;color:var(--mid)}
+.lk-msg{color:var(--red)}
+.lk-msg:empty,.lk-best:empty{display:none}
+.lk-help{line-height:1.7}
+@media(hover:none),(pointer:coarse){.lk-help{display:none}}
+
+/* 宽屏：棋盘在左，工具在右 */
+.lk.wide{grid-template-columns:auto 212px;column-gap:28px}
+.lk.wide .lk-top{grid-column:1;grid-row:1}
+.lk.wide .lk-wrap{grid-column:1;grid-row:2}
+.lk.wide .lk-side{grid-column:2;grid-row:2;width:212px;margin-top:6px}
+.lk.wide .lk-tools{grid-template-columns:1fr 1fr}
+.lk.wide .lk-new{grid-column:span 2}
+/* 日文说明文字只在空格和标点处换行，不把一个词拆开 */
+html:lang(ja) .lk-help{word-break:keep-all}
